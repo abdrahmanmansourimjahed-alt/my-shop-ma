@@ -79,23 +79,47 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 const SHOP = {
   whatsapp: "212782503255",          // numéro qui reçoit les commandes (format international, sans +)
   paypalUser: "TON_PSEUDO_PAYPAL",   // ton lien paypal.me/TON_PSEUDO_PAYPAL
-  sheetCsv: "",                      // lien CSV de ton Google Sheet (voir instructions)
-  shipEur: 4,                        // frais Shein -> France -> Maroc par article (en €)
-  margin: 0.35,                      // ta marge : 0.35 = 35%
+  sheetCsv: "",                      // lien CSV de ton Google Sheet (optionnel)
+  shipEur: 4,                        // frais d'envoi par article (en €), utilisé avec le Sheet
+  margin: 0.35,                      // ta marge : 0.35 = 35%, utilisée avec le Sheet
   delivery: "Livraison estimée : 10 à 14 jours après confirmation de la commande.",
   dhPerEur: 10.5,                    // taux de conversion DH -> EUR
   cities: ["Casablanca","Rabat","Marrakech","Tanger","Fès","Agadir","Meknès","Oujda","Tétouan"]
 };
 
-/* ====== TES PRODUITS : ajoute / modifie ici ======
+/* ====== PRODUITS FEMME (prix estimés : vérifie-les avant de vendre) ======
    img = lien vers TA photo (ou "" pour un emplacement vide). */
 let PRODUCTS = [
-  {id:1, cat:"Mode", name:"Exemple : Robe satinée", price:229, desc:"Décris ton produit ici.", img:""},
-  {id:2, cat:"Mode", name:"Exemple : Chemise coton", price:169, desc:"Taille, matière, couleur.", img:""},
-  {id:3, cat:"High-Tech", name:"Exemple : Écouteurs sans fil", price:169, desc:"Autonomie, garantie.", img:""},
-  {id:4, cat:"High-Tech", name:"Exemple : Batterie externe", price:189, desc:"Capacité, ports.", img:""},
-  {id:5, cat:"Maison", name:"Exemple : Diffuseur d'huiles", price:149, desc:"Silencieux, LED.", img:""},
-  {id:6, cat:"Beauté", name:"Exemple : Sérum visage", price:159, desc:"Contenance, ingrédients.", img:""}
+  {id:1, cat:"Bijoux", name:"Créoles dorées lot de 3", price:29, desc:"Légères, finition dorée.", img:""},
+  {id:2, cat:"Bijoux", name:"Collier pendentif en acier", price:39, desc:"Hypoallergénique, ne ternit pas.", img:""},
+  {id:3, cat:"Bijoux", name:"Bracelet perles élastique", price:29, desc:"Assorti à toutes les tenues.", img:""},
+  {id:4, cat:"Bijoux", name:"Bagues réglables lot de 5", price:29, desc:"Taille ajustable, style minimal.", img:""},
+  {id:5, cat:"Bijoux", name:"Set collier et boucles", price:59, desc:"Ensemble assorti pour soirées.", img:""},
+  {id:6, cat:"Cheveux", name:"Chouchous en satin lot de 10", price:25, desc:"Doux, sans abîmer les cheveux.", img:""},
+  {id:7, cat:"Cheveux", name:"Pinces crabe lot de 6", price:29, desc:"Maintien solide, plusieurs coloris.", img:""},
+  {id:8, cat:"Cheveux", name:"Bandeau en satin", price:19, desc:"Élastique, confortable.", img:""},
+  {id:9, cat:"Cheveux", name:"Bonnet de nuit en satin", price:35, desc:"Protège les cheveux pendant le sommeil.", img:""},
+  {id:10, cat:"Cheveux", name:"Brosse démêlante", price:39, desc:"Démêle sans tirer, convient à tous cheveux.", img:""},
+  {id:11, cat:"Beauté", name:"Masque de sommeil 3D", price:29, desc:"Bloque la lumière, ultra léger.", img:""},
+  {id:12, cat:"Beauté", name:"Gua sha en pierre naturelle", price:45, desc:"Massage facial et drainage.", img:""},
+  {id:13, cat:"Beauté", name:"Rouleau de massage en jade", price:49, desc:"Soin facial relaxant.", img:""},
+  {id:14, cat:"Beauté", name:"Miroir de poche LED", price:35, desc:"Éclairage intégré, format compact.", img:""},
+  {id:15, cat:"Beauté", name:"Palette de maquillage 18 teintes", price:79, desc:"Mats et irisés, longue tenue.", img:""},
+  {id:16, cat:"Beauté", name:"Sérum à l'acide hyaluronique", price:59, desc:"Hydrate et repulpe la peau.", img:""},
+  {id:17, cat:"Beauté", name:"Pinceaux de maquillage lot de 12", price:69, desc:"Poils doux, trousse incluse.", img:""},
+  {id:18, cat:"Sacs", name:"Sac bandoulière femme", price:99, desc:"Plusieurs compartiments, format pratique.", img:""},
+  {id:19, cat:"Sacs", name:"Pochette de soirée", price:79, desc:"Élégante, avec chaînette amovible.", img:""},
+  {id:20, cat:"Sacs", name:"Tote bag en toile", price:59, desc:"Spacieux, anses renforcées.", img:""},
+  {id:21, cat:"Sacs", name:"Porte-monnaie femme", price:49, desc:"Compact, emplacements cartes.", img:""},
+  {id:22, cat:"Sacs", name:"Mini sac à dos", price:119, desc:"Léger, poche zippée.", img:""},
+  {id:23, cat:"Mode", name:"Écharpe douce hiver", price:69, desc:"Maille chaude, plusieurs coloris.", img:""},
+  {id:24, cat:"Mode", name:"Bonnet en laine", price:49, desc:"Doux et chaud, taille unique.", img:""},
+  {id:25, cat:"Mode", name:"Gants tactiles", price:49, desc:"Compatibles écran tactile.", img:""},
+  {id:26, cat:"Mode", name:"Chaussettes lot de 5", price:45, desc:"Coton respirant.", img:""},
+  {id:27, cat:"Mode", name:"Lunettes de soleil", price:69, desc:"Protection UV400.", img:""},
+  {id:28, cat:"Mode", name:"Ceinture femme", price:59, desc:"Boucle métallique, plusieurs tailles.", img:""},
+  {id:29, cat:"Mode", name:"Robe longue fluide", price:199, desc:"Tissu léger, coupe élégante.", img:""},
+  {id:30, cat:"Mode", name:"Sweat oversize", price:189, desc:"Molleton doux, coupe décontractée.", img:""}
 ];
 /* ================================================= */
 
