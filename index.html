@@ -1,1125 +1,221 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MEGA SHOP MA | 500 000 Articles Mode, High-Tech & Tendances</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --black: #111111;
-      --white: #ffffff;
-      --gray-bg: #f6f6f6;
-      --gray-border: #e5e5e5;
-      --red: #e60023;
-      --paypal: #0070ba;
-      --paypal-dark: #003087;
-      --text-main: #18181b;
-      --text-muted: #71717a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--white); color: var(--text-main); padding-bottom: 60px; }
-
-    /* Top Promo Bar (SHEIN Style) */
-    .top-strip {
-      background: var(--black);
-      color: var(--white);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 8px 15px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      letter-spacing: 0.4px;
-    }
-    .top-strip .flash-pill {
-      background: var(--red);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 2px;
-      font-weight: 900;
-    }
-
-    /* Sticky Main Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.98);
-      border-bottom: 1px solid var(--gray-border);
-      padding: 13px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .logo {
-      font-size: 1.65rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--black);
-      text-decoration: none;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .nav-tabs {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
-    .nav-tabs button {
-      background: none;
-      border: none;
-      border-bottom: 2.5px solid transparent;
-      padding-bottom: 4px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .nav-tabs button.active, .nav-tabs button:hover {
-      border-bottom-color: var(--black);
-    }
-    .nav-tabs button.hot-tab { color: var(--red); }
-
-    /* Smart Search Bar */
-    .search-container {
-      flex: 1;
-      max-width: 460px;
-      display: flex;
-      border: 1.5px solid var(--black);
-      height: 38px;
-      background: var(--white);
-    }
-    .search-container input {
-      flex: 1;
-      border: none;
-      padding: 0 12px;
-      font-size: 0.85rem;
-      outline: none;
-    }
-    .clear-btn {
-      background: none;
-      border: none;
-      padding: 0 8px;
-      color: #999;
-      font-weight: 800;
-      cursor: pointer;
-      display: none;
-    }
-    .search-btn {
-      background: var(--black);
-      color: var(--white);
-      border: none;
-      padding: 0 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cart-trigger {
-      position: relative;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.35rem;
-      color: var(--black);
-      padding: 4px;
-    }
-    .cart-badge {
-      position: absolute;
-      top: -4px;
-      right: -8px;
-      background: var(--red);
-      color: var(--white);
-      font-size: 0.68rem;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 10px;
-    }
-
-    /* Editorial Campaign Banner */
-    .hero-wrap {
-      max-width: 1380px;
-      margin: 14px auto;
-      padding: 0 20px;
-    }
-    .hero-banner {
-      background: linear-gradient(110deg, #111111 0%, #31090e 55%, #b91c1c 100%);
-      color: var(--white);
-      padding: 40px 36px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .hero-info { max-width: 650px; }
-    .hero-tag {
-      display: inline-block;
-      background: rgba(255,255,255,0.14);
-      padding: 4px 12px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-      color: #fde047;
-    }
-    .hero-info h1 {
-      font-size: 2.3rem;
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    .hero-info p {
-      font-size: 0.92rem;
-      color: #e4e4e7;
-      margin-bottom: 18px;
-    }
-    .hero-btn {
-      background: var(--white);
-      color: var(--black);
-      border: none;
-      padding: 12px 26px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-    }
-
-    /* Visual Category Circles */
-    .circles-row {
-      max-width: 1380px;
-      margin: 22px auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 14px;
-      text-align: center;
-    }
-    .cat-circle { cursor: pointer; transition: 0.2s; }
-    .cat-circle:hover { transform: translateY(-3px); }
-    .circle-thumb {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      margin: 0 auto 7px;
-      overflow: hidden;
-      border: 2.5px solid transparent;
-      background: var(--gray-bg);
-    }
-    .cat-circle.active .circle-thumb { border-color: var(--black); }
-    .circle-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .cat-circle span { font-size: 0.78rem; font-weight: 700; color: var(--text-main); }
-
-    /* Filter Bar */
-    .filter-bar {
-      max-width: 1380px;
-      margin: 14px auto 12px;
-      padding: 12px 20px;
-      background: var(--gray-bg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .flash-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .flash-header h2 { font-size: 1.15rem; font-weight: 900; }
-    .cd-box span {
-      background: var(--black);
-      color: var(--white);
-      padding: 3px 6px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill-btn {
-      background: var(--white);
-      border: 1px solid var(--gray-border);
-      padding: 6px 13px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .pill-btn.active {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-    }
-    .sort-dropdown {
-      padding: 7px 11px;
-      border: 1px solid var(--gray-border);
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--white);
-    }
-
-    /* Product Grid */
-    .products-grid {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 8px 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .p-card {
-      background: var(--white);
-      display: flex;
-      flex-direction: column;
-      animation: fadeUp 0.25s ease;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .p-media {
-      position: relative;
-      width: 100%;
-      height: 290px;
-      background: var(--gray-bg);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .p-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-    .p-card:hover .p-media img { transform: scale(1.04); }
-    .badge-disc {
-      position: absolute;
-      top: 0;
-      left: 0;
-      background: var(--black);
-      color: var(--white);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 7px;
-    }
-    .badge-top {
-      position: absolute;
-      top: 0;
-      right: 0;
-      background: var(--red);
-      color: var(--white);
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 7px;
-    }
-    .quick-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 9px;
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      opacity: 0;
-      transition: 0.2s;
-      border-top: 1px solid var(--gray-border);
-    }
-    .p-card:hover .quick-bar { opacity: 1; }
-
-    .p-details { padding: 9px 2px; }
-    .p-name {
-      font-size: 0.82rem;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 4px;
-      cursor: pointer;
-    }
-    .p-name:hover { color: var(--red); }
-    .p-swatches {
-      display: flex;
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-    .swatch-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1px solid #ccc;
-    }
-    .p-price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .price-now { font-size: 1rem; font-weight: 900; color: var(--red); }
-    .price-old {
-      font-size: 0.76rem;
-      color: #a1a1aa;
-      text-decoration: line-through;
-      margin-left: 5px;
-    }
-    .rating-txt { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
-
-    /* Infinite Scroll Status */
-    .scroll-status {
-      text-align: center;
-      padding: 24px 15px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-    }
-    .loader-ring {
-      width: 18px;
-      height: 18px;
-      border: 2px solid #e4e4e7;
-      border-top-color: var(--black);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Modals */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-    }
-    .modal-box {
-      background: var(--white);
-      width: 100%;
-      max-width: 740px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 26px;
-      position: relative;
-    }
-    .close-btn {
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-    }
-    .pd-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-    @media (max-width: 660px) {
-      .pd-grid { grid-template-columns: 1fr; }
-      .nav-tabs { display: none; }
-    }
-    .size-row { display: flex; gap: 8px; margin: 10px 0 16px; flex-wrap: wrap; }
-    .size-btn {
-      border: 1px solid #d4d4d8;
-      padding: 6px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .size-btn.active {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-    }
-    .cta-full {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      font-weight: 800;
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      margin-top: 8px;
-      border-radius: 4px;
-      transition: 0.2s;
-    }
-
-    /* Modern PayPal & Card Checkout Buttons */
-    .pp-modern-btn {
-      width: 100%;
-      background: #ffc439;
-      color: #111111;
-      border: none;
-      padding: 14px;
-      font-size: 0.95rem;
-      font-weight: 900;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-    .pp-modern-btn:hover { background: #f4b41a; }
-    .card-modern-btn {
-      width: 100%;
-      background: #18181b;
-      color: #ffffff;
-      border: none;
-      padding: 14px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .card-modern-btn:hover { background: #27272a; }
-
-    .inp-box { margin-bottom: 10px; }
-    .inp-box label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 4px; }
-    .inp-box input, .inp-box select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #d4d4d8;
-      border-radius: 4px;
-      font-size: 0.85rem;
-    }
-    .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Boutique</title>
+<style>
+:root{--bg:#faf8f5;--ink:#1d1b19;--mute:#6f6a63;--line:#e4dfd8;--accent:#0f5c4d;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#161513;--ink:#f2efea;--mute:#a39e96;--line:#2e2b28;--accent:#4fb89f;--card:#1f1d1b}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.5px}
+.tools{display:flex;gap:8px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.tools input,.tools select{padding:9px 12px;border:1px solid var(--line);background:var(--card);border-radius:6px;min-width:0}
+.tools input{flex:1;max-width:320px}
+.cartbtn{padding:9px 14px;border:0;background:var(--accent);color:#fff;border-radius:6px;cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;font-family:system-ui,sans-serif}
+.cats button{white-space:nowrap;padding:7px 14px;border:1px solid var(--line);background:var(--card);border-radius:20px;cursor:pointer}
+.cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+.count{color:var(--mute);font-size:.9rem;margin:4px 0 14px;font-family:system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:2.5rem;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-size:1rem}
+.desc{font-size:.85rem;color:var(--mute)}
+.price{font-family:system-ui,sans-serif;font-weight:700;margin-top:auto}
+.add{padding:9px;border:1px solid var(--ink);background:none;border-radius:6px;cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+.add:hover{background:var(--ink);color:var(--bg)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(520px,94vw);max-height:92vh;padding:0;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.box{padding:20px;font-family:system-ui,sans-serif}
+.box h2{font-family:Georgia,serif;margin-bottom:12px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;padding:12px 0}
+.f{display:grid;gap:8px;margin-bottom:10px}
+.f label{font-size:.8rem;color:var(--mute);display:grid;gap:3px}
+.f input,.f select{padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay{display:grid;gap:6px;margin:8px 0}
+.pay label{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.go{width:100%;padding:12px;border:0;background:var(--accent);color:#fff;border-radius:6px;font-weight:700;cursor:pointer}
+.err{color:#c0392b;font-size:.85rem;min-height:1.2em;margin-bottom:6px}
+.note{font-size:.78rem;color:var(--mute);margin-top:8px}
+.x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer}
+</style>
 </head>
 <body>
-
-  <div class="top-strip">
-    <span class="flash-pill">VENTES FLASH</span>
-    <span>500 000 ARTICLES UNIQUES • LIVRAISON RAPIDE MAROC 🇲🇦</span>
-    <span>|</span>
-    <span>PAIEMENT SÉCURISÉ : PAYPAL & CARTE BANCAIRE</span>
+<header>
+  <h1>Ma Boutique</h1>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Rechercher un article" aria-label="Rechercher">
+    <select id="sort" aria-label="Trier">
+      <option value="">Tri : par défaut</option>
+      <option value="asc">Prix croissant</option>
+      <option value="desc">Prix décroissant</option>
+    </select>
+    <button class="cartbtn" id="cartOpen">Panier (<span id="n">0</span>)</button>
   </div>
+</header>
+<nav class="cats" id="cats" aria-label="Catégories"></nav>
+<main>
+  <p class="count" id="deliv"></p><p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
 
-  <header>
-    <a class="logo" onclick="resetAllFilters()">MEGA SHOP MA</a>
-    <nav class="nav-tabs" id="navTabs">
-      <button class="active" data-cat="all" onclick="filterByCategory('all')">Tout</button>
-      <button data-cat="femme" onclick="filterByCategory('femme')">Femme</button>
-      <button data-cat="homme" onclick="filterByCategory('homme')">Homme</button>
-      <button data-cat="tech" onclick="filterByCategory('tech')">High-Tech</button>
-      <button data-cat="sacs" onclick="filterByCategory('sacs')">Sacs & Chaussures</button>
-      <button data-cat="beaute" onclick="filterByCategory('beaute')">Beauté</button>
-      <button data-cat="maison" onclick="filterByCategory('maison')">Maison & Auto</button>
-      <button class="hot-tab" onclick="filterQuick('promo')">Promos -60%</button>
-    </nav>
-    <div class="search-container">
-      <input type="text" id="searchBox" placeholder="Rechercher parmi 500 000 articles : robe, montre, sac, blender..." oninput="onSearchInput()" onkeydown="if(event.key==='Enter') scrollToCatalog()">
-      <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()">✕</button>
-      <button class="search-btn" onclick="scrollToCatalog()">🔍</button>
-    </div>
-    <button class="cart-trigger" onclick="openCart()">
-      🛍️ <span class="cart-badge" id="cartBadge">0</span>
-    </button>
-  </header>
+<dialog id="dlg"><div class="box" id="dbox"></div></dialog>
 
-  <div class="hero-wrap">
-    <div class="hero-banner">
-      <div class="hero-info">
-        <span class="hero-tag">CATALOGUE OFFICIEL • 500 000 RÉFÉRENCES UNIQUES</span>
-        <h1>MODE, HIGH-TECH<br>& GADGETS TENDANCE</h1>
-        <p>Explorez 500 000 articles distincts aux meilleurs prix. Payez en ligne par PayPal ou Carte Bancaire et recevez votre commande chez vous partout au Maroc.</p>
-        <button class="hero-btn" onclick="scrollToCatalog()">Explorer les 500 000 Articles</button>
+<script>
+/* ================= CONFIGURATION ================= */
+const SHOP = {
+  whatsapp: "212782503255",          // numéro qui reçoit les commandes (format international, sans +)
+  paypalUser: "TON_PSEUDO_PAYPAL",   // ton lien paypal.me/TON_PSEUDO_PAYPAL
+  sheetCsv: "",                      // lien CSV de ton Google Sheet (voir instructions)
+  shipEur: 4,                        // frais Shein -> France -> Maroc par article (en €)
+  margin: 0.35,                      // ta marge : 0.35 = 35%
+  delivery: "Livraison estimée : 10 à 14 jours après confirmation de la commande.",
+  dhPerEur: 10.5,                    // taux de conversion DH -> EUR
+  cities: ["Casablanca","Rabat","Marrakech","Tanger","Fès","Agadir","Meknès","Oujda","Tétouan"]
+};
+
+/* ====== TES PRODUITS : ajoute / modifie ici ======
+   img = lien vers TA photo (ou "" pour un emplacement vide). */
+let PRODUCTS = [
+  {id:1, cat:"Mode", name:"Exemple : Robe satinée", price:229, desc:"Décris ton produit ici.", img:""},
+  {id:2, cat:"Mode", name:"Exemple : Chemise coton", price:169, desc:"Taille, matière, couleur.", img:""},
+  {id:3, cat:"High-Tech", name:"Exemple : Écouteurs sans fil", price:169, desc:"Autonomie, garantie.", img:""},
+  {id:4, cat:"High-Tech", name:"Exemple : Batterie externe", price:189, desc:"Capacité, ports.", img:""},
+  {id:5, cat:"Maison", name:"Exemple : Diffuseur d'huiles", price:149, desc:"Silencieux, LED.", img:""},
+  {id:6, cat:"Beauté", name:"Exemple : Sérum visage", price:159, desc:"Contenance, ingrédients.", img:""}
+];
+/* ================================================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat = "Tout", cart = {};
+try { cart = JSON.parse(localStorage.getItem("cart") || "{}"); } catch(e) {}
+const save = () => { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch(e) {} };
+const byId = id => PRODUCTS.find(p => String(p.id) === String(id));
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const lines = () => Object.entries(cart).map(([id,q]) => ({p:byId(id), q})).filter(l => l.p);
+const totalDh = () => lines().reduce((s,l) => s + l.p.price*l.q, 0);
+
+function renderCats(){
+  const list = ["Tout", ...new Set(PRODUCTS.map(p => p.cat))];
+  $("cats").innerHTML = list.map(c => `<button class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+$("cats").onclick = e => { const b = e.target.closest("button"); if(!b) return; cat = b.dataset.c; renderCats(); renderGrid(); };
+
+function renderGrid(){
+  const q = norm($("q").value.trim()), sort = $("sort").value;
+  let list = PRODUCTS.filter(p => (cat==="Tout" || p.cat===cat) && (!q || norm(p.name+" "+p.desc+" "+p.cat).includes(q)));
+  if (sort) list.sort((a,b) => sort==="asc" ? a.price-b.price : b.price-a.price);
+  $("count").textContent = list.length + (list.length>1 ? " articles" : " article");
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <div class="card">
+      <div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : "🛍️"}</div>
+      <div class="info">
+        <div class="name">${esc(p.name)}</div>
+        <div class="desc">${esc(p.desc)}</div>
+        <div class="price">${p.price} DH</div>
+        <button class="add" data-id="${p.id}">Ajouter au panier</button>
+      </div>
+    </div>`).join("") : `<div class="empty">Aucun article trouvé. Essaie un autre mot ou une autre catégorie.</div>`;
+}
+$("grid").onclick = e => { const b = e.target.closest(".add"); if(!b) return; const id = b.dataset.id; cart[id] = (cart[id]||0)+1; save(); badge(); b.textContent = "Ajouté ✓"; setTimeout(()=>b.textContent="Ajouter au panier",900); };
+let t; $("q").oninput = () => { clearTimeout(t); t = setTimeout(renderGrid, 150); };
+$("sort").onchange = renderGrid;
+
+function badge(){ $("n").textContent = Object.values(cart).reduce((a,b)=>a+b,0); }
+
+function openCart(){
+  const L = lines();
+  if (!L.length){
+    $("dbox").innerHTML = `<button class="x" data-close aria-label="Fermer">×</button><h2>Panier</h2><p>Ton panier est vide. Ajoute un article pour commencer.</p>`;
+  } else {
+    $("dbox").innerHTML = `<button class="x" data-close aria-label="Fermer">×</button><h2>Panier</h2>
+    ${L.map(l => `<div class="line"><span>${esc(l.p.name)}</span>
+      <span class="qty"><button data-d="-1" data-id="${l.p.id}" aria-label="Moins">−</button>${l.q}<button data-d="1" data-id="${l.p.id}" aria-label="Plus">+</button></span>
+      <strong>${l.p.price*l.q} DH</strong></div>`).join("")}
+    <div class="total"><span>Total</span><span>${totalDh()} DH (≈ ${Math.ceil(totalDh()/SHOP.dhPerEur)} €)</span></div>
+    <div class="f">
+      <div class="row2">
+        <label>Nom complet<input id="cn" autocomplete="name"></label>
+        <label>Téléphone<input id="cp" type="tel" autocomplete="tel" placeholder="06XXXXXXXX"></label>
+      </div>
+      <div class="row2">
+        <label>Ville<select id="cc">${SHOP.cities.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+        <label>Adresse<input id="ca" autocomplete="street-address"></label>
       </div>
     </div>
-  </div>
-
-  <!-- Visual Category Circles -->
-  <div class="circles-row" id="circlesRow"></div>
-
-  <!-- Flash Sale & Smart Filter Anchor -->
-  <div class="filter-bar" id="catalogAnchor">
-    <div class="flash-header">
-      <h2>⚡ VENTES FLASH</h2>
-      <div class="cd-box">
-        <span id="hBox">07</span> : <span id="mBox">54</span> : <span id="sBox">59</span>
-      </div>
-      <span id="totalBadge" style="font-size:0.78rem; font-weight:700; color:#52525b; margin-left:6px;">(500 000 articles)</span>
+    <div class="pay">
+      <label><input type="radio" name="pm" value="cod" checked> Paiement à la livraison</label>
+      <label><input type="radio" name="pm" value="paypal"> PayPal (en euros)</label>
     </div>
-    <div class="filter-pills" id="quickPills">
-      <button class="pill-btn active" onclick="filterQuick('all', this)">Tout voir</button>
-      <button class="pill-btn" onclick="filterQuick('top', this)">🔥 Top Ventes</button>
-      <button class="pill-btn" onclick="filterQuick('under150', this)">🏷️ Moins de 150 DH</button>
-      <button class="pill-btn" onclick="filterQuick('promo', this)">⚡ Réductions -50%+</button>
-    </div>
-    <div>
-      <select class="sort-dropdown" id="sortDropdown" onchange="resetAndStream()">
-        <option value="default">Trier : Pertinence</option>
-        <option value="price-asc">Prix : Croissant</option>
-        <option value="price-desc">Prix : Décroissant</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Infinite Scroll Product Grid (500,000 Unique Virtual Products) -->
-  <div class="products-grid" id="productsGrid"></div>
-  <div class="scroll-status" id="scrollStatus">
-    <div class="loader-ring"></div>
-    <span>Défilez vers le bas pour charger la suite...</span>
-  </div>
-
-  <!-- Product Detail Modal -->
-  <div class="modal" id="productModal">
-    <div class="modal-box">
-      <button class="close-btn" onclick="closeModal('productModal')">×</button>
-      <div class="pd-grid">
-        <div>
-          <img id="pmImg" src="" style="width:100%; height:380px; object-fit:cover;">
-        </div>
-        <div>
-          <div id="pmRef" style="font-size:0.74rem; color:#71717a; font-weight:700; margin-bottom:4px;"></div>
-          <h2 id="pmTitle" style="font-size:1.2rem; font-weight:800; margin-bottom:10px; line-height:1.35;"></h2>
-          <div style="margin-bottom:14px;">
-            <span id="pmPrice" style="font-size:1.45rem; font-weight:900; color:var(--red);"></span>
-            <span id="pmOld" style="text-decoration:line-through; color:#a1a1aa; font-size:0.9rem; margin-left:8px;"></span>
-          </div>
-          <div style="font-size:0.78rem; font-weight:800;">TAILLE / OPTION :</div>
-          <div class="size-row" id="sizeRow">
-            <span class="size-btn active" onclick="chooseSize(this)">Standard</span>
-            <span class="size-btn" onclick="chooseSize(this)">S</span>
-            <span class="size-btn" onclick="chooseSize(this)">M</span>
-            <span class="size-btn" onclick="chooseSize(this)">L</span>
-            <span class="size-btn" onclick="chooseSize(this)">XL</span>
-          </div>
-          <p id="pmDesc" style="font-size:0.84rem; color:#52525b; line-height:1.5; margin-bottom:16px;"></p>
-          <button class="cta-full" style="background:var(--black); color:#fff;" id="pmAddCart">Ajouter au panier</button>
-          <button class="cta-full" style="background:var(--red); color:#fff;" id="pmBuyNow">Commander maintenant</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cart & Modern PayPal / Card Checkout Modal -->
-  <div class="modal" id="cartModal">
-    <div class="modal-box" style="max-width:520px; border-radius:8px;">
-      <button class="close-btn" onclick="closeModal('cartModal')">×</button>
-      <h2 style="font-size:1.1rem; font-weight:900; margin-bottom:12px; border-bottom:1px solid var(--gray-border); padding-bottom:10px;">
-        🛍️ MON PANIER & PAIEMENT EXPRESS
-      </h2>
-      <div id="cartList" style="max-height:175px; overflow-y:auto; margin-bottom:10px;"></div>
-      <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.05rem; padding:10px 0; border-top:1px solid var(--gray-border);">
-        <span>TOTAL À PAYER :</span>
-        <span style="color:var(--red);"><span id="sumDh">0</span> DH (<span id="sumEur">0</span> €)</span>
-      </div>
-
-      <div class="two-cols">
-        <div class="inp-box">
-          <label>Nom complet *</label>
-          <input type="text" id="custName" placeholder="Ex: Salma Bennani">
-        </div>
-        <div class="inp-box">
-          <label>Téléphone Maroc *</label>
-          <input type="tel" id="custPhone" placeholder="06XXXXXXXX">
-        </div>
-      </div>
-      <div class="two-cols">
-        <div class="inp-box">
-          <label>Ville de livraison *</label>
-          <select id="custCity">
-            <option value="Casablanca">Casablanca</option>
-            <option value="Tanger">Tanger</option>
-            <option value="Rabat">Rabat</option>
-            <option value="Marrakech">Marrakech</option>
-            <option value="Fès">Fès</option>
-            <option value="Agadir">Agadir</option>
-            <option value="Meknès">Meknès</option>
-            <option value="Oujda">Oujda</option>
-            <option value="Tétouan">Tétouan</option>
-          </select>
-        </div>
-        <div class="inp-box">
-          <label>Adresse de livraison *</label>
-          <input type="text" id="custAddr" placeholder="Quartier, Rue, N°...">
-        </div>
-      </div>
-
-      <!-- Bouton PayPal Moderne Officiel -->
-      <button class="pp-modern-btn" onclick="payWithPayPal('paypal')">
-        <span style="color:#003087; font-style:italic; font-weight:900; font-size:1.1rem;">Pay</span><span style="color:#0079c1; font-style:italic; font-weight:900; font-size:1.1rem; margin-left:-6px;">Pal</span>
-        <span>Payer maintenant</span>
-      </button>
-
-      <!-- Bouton Carte Bancaire via PayPal Checkout (Sans compte requis) -->
-      <button class="card-modern-btn" onclick="payWithPayPal('card')">
-        💳 Payer par Carte Bancaire (Visa / Mastercard)
-      </button>
-
-      <div style="text-align:center; font-size:0.72rem; color:#71717a; margin-top:10px;">
-        🔒 Transaction chiffrée SSL • Protection des achats PayPal incluse
-      </div>
-    </div>
-  </div>
-
-  <!-- Formulaire caché PayPal Checkout Standard Moderne -->
-  <form id="paypalCheckoutForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" style="display:none;">
-    <input type="hidden" name="cmd" value="_xclick">
-    <input type="hidden" name="business" id="ppBusinessEmail" value="">
-    <input type="hidden" name="item_name" id="ppItemName" value="">
-    <input type="hidden" name="amount" id="ppAmountEur" value="">
-    <input type="hidden" name="currency_code" value="EUR">
-    <input type="hidden" name="no_shipping" value="1">
-  </form>
-
-  <script>
-    // =========================================================================
-    // CONFIGURATION PAYPAL & LIVRAISON (À REMPLIR AVEC LE PAYPAL DE TON FRÈRE)
-    // =========================================================================
-    const PAYPAL_EMAIL      = "paypal.tonfrere@gmail.com"; // Email PayPal de ton frère en France
-    const PAYPAL_ME_LINK   = "https://paypal.me/TON_FRERE_PAYPAL"; // Optionnel : lien paypal.me
-    const MAROC_ORDER_PHONE = "212782503255";
-    const TOTAL_CATALOG     = 500000;
-    // =========================================================================
-
-    // 36 MODÈLES DE BASE DISTINCTS (MODE + HIGH-TECH + GADGETS + BEAUTÉ + SACS)
-    const baseTemplates = [
-      { cat: "femme", name: "Robe Satinée Élégante", basePrice: 229, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80", desc: "Robe fluide en satin doux avec finitions haut de gamme pour soirées." },
-      { cat: "tech", name: "Montre Connectée Ultra AMOLED", basePrice: 249, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&q=80", desc: "Écran haute luminosité, appels Bluetooth, suivi sportif et autonomie 7 jours." },
-      { cat: "maison", name: "Mini Blender Portable USB", basePrice: 139, img: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500&q=80", desc: "Mixeur compact rechargeable 6 lames acier pour smoothies frais partout." },
-      { cat: "sacs", name: "Sac à Main Matelassé Chaîne", basePrice: 179, img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80", desc: "Sac structuré chic avec bandoulière chaîne et fermoir métallique." },
-      { cat: "homme", name: "Blouson Bomber Urbain", basePrice: 259, img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80", desc: "Veste légère moderne résistante au vent avec poches zippées." },
-      { cat: "beaute", name: "Eau de Parfum Oud & Ambre", basePrice: 199, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80", desc: "Sillage oriental intense longue tenue 24h dans un flacon raffiné." },
-
-      { cat: "tech", name: "Écouteurs Sans Fil ANC Pro", basePrice: 169, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80", desc: "Son Hi-Fi immersif avec réduction active du bruit et boîtier 36h." },
-      { cat: "femme", name: "Ensemble Tailleur Chic", basePrice: 279, img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80", desc: "Ensemble deux pièces élégant coupe moderne et tissu confortable." },
-      { cat: "maison", name: "Aspirateur Sans Fil Voiture", basePrice: 169, img: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80", desc: "Aspiration cyclonique 120W compacte avec filtre lavable haute densité." },
-      { cat: "homme", name: "Montre Chronographe Acier", basePrice: 239, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80", desc: "Montre homme résistante à l'eau avec verre minéral anti-rayures." },
-      { cat: "sacs", name: "Sneakers Blanches Cuir Souple", basePrice: 239, img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&q=80", desc: "Baskets tendance légères assorties à toutes vos tenues." },
-      { cat: "beaute", name: "Sérum Visage Hyaluronique", basePrice: 159, img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80", desc: "Hydratation profonde et éclat immédiat de la peau." },
-
-      { cat: "maison", name: "Lampe LED Chargeur Sans Fil", basePrice: 209, img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80", desc: "Lampe de chevet moderne avec chargeur rapide sans fil et réveil." },
-      { cat: "femme", name: "Manteau Trench Long Laine", basePrice: 319, img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80", desc: "Manteau chaud ceinturé avec finitions élégantes pour l'hiver." },
-      { cat: "tech", name: "Batterie Externe 20000mAh PD", basePrice: 189, img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500&q=80", desc: "Écran digital LED et double sortie USB-C charge ultra rapide." },
-      { cat: "sacs", name: "Escarpins Soirée Talons Fins", basePrice: 219, img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80", desc: "Finitions satinées et semelle intérieure coussinée confortable." },
-      { cat: "homme", name: "Sweat Capuche Molleton Épais", basePrice: 189, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&q=80", desc: "Hoodie doux haute densité idéal pour un style streetwear." },
-      { cat: "beaute", name: "Lunettes Soleil Polarisées", basePrice: 119, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&q=80", desc: "Protection UV400 intégrale avec monture légère et étui." },
-
-      { cat: "tech", name: "Caméra Sécurité WiFi HD 360°", basePrice: 229, img: "https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?w=500&q=80", desc: "Vision nocturne, détection de mouvement et alertes smartphone." },
-      { cat: "femme", name: "Robe Cocktail Velours Noir", basePrice: 229, img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&q=80", desc: "Robe ajustée en velours doux intemporelle pour événements." },
-      { cat: "maison", name: "Machine Expresso 15 Bars", basePrice: 339, img: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500&q=80", desc: "Café riche et crémeux digne d'un barista à la maison." },
-      { cat: "homme", name: "Costume Homme Coupe Slim", basePrice: 439, img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500&q=80", desc: "Costume complet coupe ajustée avec tissu respirant." },
-      { cat: "sacs", name: "Sac à Dos Urbain Anti-Vol USB", basePrice: 189, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80", desc: "Compartiment ordinateur 15.6 pouces et tissu imperméable." },
-      { cat: "beaute", name: "Brosse Lissante Céramique Pro", basePrice: 179, img: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=500&q=80", desc: "Lissage rapide sans abîmer les cheveux, chauffe en 30s." },
-
-      { cat: "tech", name: "Casque Audio Sans Fil Studio", basePrice: 259, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80", desc: "Coussinets à mémoire de forme et autonomie 50 heures." },
-      { cat: "femme", name: "Blazer Croisé Boutons Dorés", basePrice: 209, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80", desc: "Veste blazer structurée pour un look habillé ou casual." },
-      { cat: "maison", name: "Diffuseur Huiles Flamme LED", basePrice: 149, img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=500&q=80", desc: "Humidificateur silencieux avec effet flamme relaxant." },
-      { cat: "sacs", name: "Baskets Running Amorti Air", basePrice: 229, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80", desc: "Conçues pour le sport et la marche quotidienne." },
-      { cat: "homme", name: "Chemise Oxford Coton Pur", basePrice: 169, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80", desc: "Chemise respirante infroissable coupe moderne." },
-      { cat: "beaute", name: "Palette Maquillage 18 Teintes", basePrice: 139, img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500&q=80", desc: "Pigmentation haute tenue mate et irisée longue durée." },
-
-      { cat: "tech", name: "Enceinte Bluetooth Étanche 360°", basePrice: 169, img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&q=80", desc: "Son puissant 30W avec basses profondes et résistance à l'eau." },
-      { cat: "femme", name: "Jupe Midi Plissée Satinée", basePrice: 169, img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&q=80", desc: "Jupe fluide taille élastique avec reflets satinés." },
-      { cat: "maison", name: "Kit Fitness Domicile Complet", basePrice: 159, img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=80", desc: "Bandes de résistance, poignées et roue abdominale." },
-      { cat: "sacs", name: "Bottines Chelsea Cuir Noir", basePrice: 269, img: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&q=80", desc: "Bottines robustes et élégantes pour l'hiver." },
-      { cat: "homme", name: "Veste Denim Doublée Hiver", basePrice: 289, img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&q=80", desc: "Veste denim robuste avec doublure chaude." },
-      { cat: "beaute", name: "Miroir LED Maquillage Tactile", basePrice: 149, img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&q=80", desc: "3 modes d'éclairage naturel et rotation à 180°." }
-    ];
-
-    const stylesList = [
-      "Noir Onyx", "Or Royal", "Blanc Pur", "Rouge Rubis", "Bleu Nuit", "Beige Sable",
-      "Émeraude", "Argent Métal", "Rose Poudré", "Bordeaux", "Gris Anthracite", "Camel Doux",
-      "Coupe Moderne", "Finition Mate", "Texture Velours", "Maille Fine", "Acier Brossé",
-      "Cuir Souple", "Design Épuré", "Style Urbain", "Ligne Couture", "Version Légère",
-      "Haute Densité", "Edition Confort", "Format Compact", "Série Titanium", "Tissu Respirant",
-      "Reflets Satinés", "Toucher Soyeux", "Style Minimal", "Coupe Ajustée", "Modèle Renforcé",
-      "Version Sans Fil", "Qualité Studio", "Série Élégance", "Finition Dorée", "Style Contemporain"
-    ];
-
-    const editionsList = [
-      "Nouvelle Collection", "Édition Prestige", "Série Limitée", "Modèle Pro 2026",
-      "Style Milano", "Exclusivité Web", "Nouvel Arrivage", "Série Luxe",
-      "Design Studio", "Collection Hiver", "Modèle Confort+", "Édition VIP",
-      "Style Paris", "Sélection Tendance", "Série Urbaine", "Modèle Élite",
-      "Ligne Signature", "Collection Automne", "Édition Spéciale", "Série Moderne",
-      "Style Riviera", "Sélection Or", "Modèle Avancé", "Collection Privée",
-      "Édition Essentielle", "Série Performance", "Style Cosmopolite", "Modèle Supérieur",
-      "Ligne Contemporaine", "Collection Éclat", "Édition Raffinée", "Série Dynamique",
-      "Style Avant-Garde", "Sélection Privilège", "Modèle Classique", "Collection Horizon",
-      "Édition Authentique", "Série Intemporelle"
-    ];
-
-    const colorPalettes = [
-      ["#111111", "#b91c1c", "#d4af37"],
-      ["#ffffff", "#18181b", "#2563eb"],
-      ["#78350f", "#d6d3d1", "#111111"],
-      ["#dc2626", "#f5f5f4", "#065f46"]
-    ];
-
-    function buildProduct(id) {
-      const idx = id - 1;
-      const tplIdx = (idx * 17 + Math.floor(idx / 36) * 7) % baseTemplates.length;
-      const styIdx = Math.floor(idx / 36) % stylesList.length;
-      const edIdx  = Math.floor(idx / (36 * 37)) % editionsList.length;
-      const serNum = Math.floor(idx / (36 * 37 * 38)) + 1;
-
-      const tpl = baseTemplates[tplIdx];
-      const sty = stylesList[styIdx];
-      const ed  = editionsList[edIdx];
-
-      const priceDelta = ((idx * 19) % 65) - 25;
-      const price = Math.max(69, tpl.basePrice + priceDelta);
-      const old = Math.round(price * (1.75 + ((idx % 4) * 0.1)));
-      const disc = Math.round(((old - price) / old) * 100);
-
-      const fullName = `${tpl.name} ${sty} — ${ed} S${serNum}`;
-      const cleanSearch = `${fullName} ${tpl.cat} ${tpl.desc}`
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
-
-      return {
-        id,
-        ref: `#MS-${100000 + id}`,
-        cat: tpl.cat,
-        name: fullName,
-        cleanSearch,
-        price,
-        old,
-        disc,
-        top: (idx % 3 === 0),
-        colors: colorPalettes[idx % colorPalettes.length],
-        rating: `${(4.7 + (idx % 3) * 0.1).toFixed(1)} (${115 + (idx % 880)})`,
-        desc: `${tpl.desc} Finition ${sty} (${ed}).`,
-        img: tpl.img
-      };
-    }
-
-    const categoryCircles = [
-      { id: "all", label: "Tout (500 000)", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=250&q=80" },
-      { id: "femme", label: "Mode Femme", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=250&q=80" },
-      { id: "homme", label: "Mode Homme", img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=250&q=80" },
-      { id: "tech", label: "High-Tech", img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=250&q=80" },
-      { id: "sacs", label: "Sacs & Chaussures", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=250&q=80" },
-      { id: "beaute", label: "Beauté & Parfums", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=250&q=80" },
-      { id: "maison", label: "Maison & Auto", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=250&q=80" }
-    ];
-
-    let activeCat = "all";
-    let activeQuick = "all";
-    let scanCursor = 1;
-    let renderedCount = 0;
-    const BATCH_SIZE = 24;
-    let isLoadingBatch = false;
-    let sortedPool = null;
-    let sortedIndex = 0;
-    let searchTimer = null;
-    let pickedSize = "Standard";
-    let cart = [];
-
-    function cleanStr(str) {
-      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    }
-
-    function matchesCriteria(p, q) {
-      if (activeCat !== "all" && p.cat !== activeCat) return false;
-      if (activeQuick === "top" && !p.top) return false;
-      if (activeQuick === "under150" && p.price >= 150) return false;
-      if (activeQuick === "promo" && p.disc < 48) return false;
-      if (q && !p.cleanSearch.includes(q)) return false;
-      return true;
-    }
-
-    function renderCircles() {
-      document.getElementById('circlesRow').innerHTML = categoryCircles.map(c => `
-        <div class="cat-circle ${activeCat === c.id ? 'active' : ''}" onclick="filterByCategory('${c.id}')">
-          <div class="circle-thumb"><img src="${c.img}" alt="${c.label}"></div>
-          <span>${c.label}</span>
-        </div>
-      `).join('');
-    }
-
-    function resetAllFilters() {
-      activeCat = "all";
-      activeQuick = "all";
-      document.getElementById('searchBox').value = "";
-      document.getElementById('clearSearchBtn').style.display = "none";
-      document.getElementById('sortDropdown').value = "default";
-      document.querySelectorAll('#navTabs button').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
-      document.querySelectorAll('.pill-btn').forEach((p, idx) => p.classList.toggle('active', idx === 0));
-      renderCircles();
-      resetAndStream();
-    }
-
-    function filterByCategory(cat) {
-      activeCat = cat;
-      document.querySelectorAll('#navTabs button').forEach(b => {
-        b.classList.toggle('active', b.dataset.cat === cat);
-      });
-      renderCircles();
-      resetAndStream();
-      scrollToCatalog();
-    }
-
-    function filterQuick(mode, el) {
-      activeQuick = mode;
-      if (el) {
-        document.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
-        el.classList.add('active');
-      }
-      resetAndStream();
-      scrollToCatalog();
-    }
-
-    function onSearchInput() {
-      const val = document.getElementById('searchBox').value;
-      document.getElementById('clearSearchBtn').style.display = val.length > 0 ? 'block' : 'none';
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => resetAndStream(), 120);
-    }
-
-    function clearSearch() {
-      document.getElementById('searchBox').value = "";
-      document.getElementById('clearSearchBtn').style.display = 'none';
-      resetAndStream();
-    }
-
-    function scrollToCatalog() {
-      resetAndStream();
-      document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function resetAndStream() {
-      const sort = document.getElementById('sortDropdown').value;
-      const q = cleanStr(document.getElementById('searchBox').value.trim());
-
-      scanCursor = 1;
-      renderedCount = 0;
-      sortedPool = null;
-      sortedIndex = 0;
-
-      const grid = document.getElementById('productsGrid');
-      grid.innerHTML = "";
-
-      if (!q && activeCat === "all" && activeQuick === "all") {
-        document.getElementById('totalBadge').innerText = "(500 000 articles)";
-      } else {
-        document.getElementById('totalBadge').innerText = "(Catalogue filtré en direct)";
-      }
-
-      if (sort !== "default") {
-        const pool = [];
-        for (let id = 1; id <= TOTAL_CATALOG && pool.length < 1200; id++) {
-          const p = buildProduct(id);
-          if (matchesCriteria(p, q)) pool.push(p);
-        }
-        pool.sort((a, b) => sort === "price-asc" ? a.price - b.price : b.price - a.price);
-        sortedPool = pool;
-      }
-
-      loadNextBatch();
-    }
-
-    function loadNextBatch() {
-      if (isLoadingBatch) return;
-      isLoadingBatch = true;
-
-      const q = cleanStr(document.getElementById('searchBox').value.trim());
-      const chunk = [];
-
-      if (sortedPool) {
-        while (sortedIndex < sortedPool.length && chunk.length < BATCH_SIZE) {
-          chunk.push(sortedPool[sortedIndex++]);
-        }
-      } else {
-        while (scanCursor <= TOTAL_CATALOG && chunk.length < BATCH_SIZE) {
-          const p = buildProduct(scanCursor++);
-          if (matchesCriteria(p, q)) {
-            chunk.push(p);
-          }
-        }
-      }
-
-      const grid = document.getElementById('productsGrid');
-
-      if (renderedCount === 0 && chunk.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:45px; background:var(--gray-bg);">
-          <h3 style="margin-bottom:8px;">Aucun article trouvé</h3>
-          <p style="color:var(--text-muted); margin-bottom:14px;">Essayez un autre mot-clé (ex: robe, montre, sac, blender, parfum, caméra) ou réinitialisez les filtres.</p>
-          <button class="hero-btn" style="background:var(--black); color:#fff;" onclick="resetAllFilters()">Afficher les 500 000 articles</button>
-        </div>`;
-        document.getElementById('scrollStatus').style.display = "none";
-        isLoadingBatch = false;
-        return;
-      }
-
-      const html = chunk.map(p => {
-        const dots = p.colors.map(c => `<span class="swatch-dot" style="background:${c};"></span>`).join('');
-        return `
-          <div class="p-card">
-            <div class="p-media" onclick="openProduct(${p.id})">
-              <span class="badge-disc">-${p.disc}%</span>
-              ${p.top ? '<span class="badge-top">TOP VENTE</span>' : ''}
-              <img src="${p.img}" alt="${p.name}" loading="lazy">
-              <div class="quick-bar" onclick="event.stopPropagation(); quickAdd(${p.id})">+ AJOUTER AU PANIER</div>
-            </div>
-            <div class="p-details">
-              <div class="p-name" onclick="openProduct(${p.id})">${p.name}</div>
-              <div class="p-swatches">${dots}</div>
-              <div class="p-price-row">
-                <div>
-                  <span class="price-now">${p.price} DH</span>
-                  <span class="price-old">${p.old} DH</span>
-                </div>
-                <span class="rating-txt">★ ${p.rating}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      grid.insertAdjacentHTML('beforeend', html);
-      renderedCount += chunk.length;
-      isLoadingBatch = false;
-
-      const hasMore = sortedPool ? (sortedIndex < sortedPool.length) : (scanCursor <= TOTAL_CATALOG && chunk.length === BATCH_SIZE);
-      document.getElementById('scrollStatus').style.display = hasMore ? "flex" : "none";
-    }
-
-    window.addEventListener('scroll', () => {
-      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 700) {
-        loadNextBatch();
-      }
-    });
-
-    function openProduct(id) {
-      const p = buildProduct(id);
-      document.getElementById('pmImg').src = p.img;
-      document.getElementById('pmRef').innerText = `COLLECTION ${p.cat.toUpperCase()} • RÉF ${p.ref}`;
-      document.getElementById('pmTitle').innerText = p.name;
-      document.getElementById('pmPrice').innerText = `${p.price} DH`;
-      document.getElementById('pmOld').innerText = `${p.old} DH`;
-      document.getElementById('pmDesc').innerText = p.desc;
-
-      document.getElementById('pmAddCart').onclick = () => {
-        cart.push({ ...p, size: pickedSize });
-        updateCartBadge();
-        closeModal('productModal');
-      };
-      document.getElementById('pmBuyNow').onclick = () => {
-        cart.push({ ...p, size: pickedSize });
-        updateCartBadge();
-        closeModal('productModal');
-        openCart();
-      };
-      document.getElementById('productModal').style.display = 'flex';
-    }
-
-    function chooseSize(el) {
-      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      pickedSize = el.innerText;
-    }
-
-    function quickAdd(id) {
-      const p = buildProduct(id);
-      cart.push({ ...p, size: "Standard" });
-      updateCartBadge();
-    }
-
-    function updateCartBadge() {
-      document.getElementById('cartBadge').innerText = cart.length;
-    }
-
-    function openCart() {
-      const box = document.getElementById('cartList');
-      if (!cart.length) {
-        box.innerHTML = "<p style='text-align:center; color:#71717a; padding:16px;'>Votre panier est vide.</p>";
-      } else {
-        box.innerHTML = cart.map((item, idx) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f4f4f5; font-size:0.84rem;">
-            <div>
-              <strong>${item.name}</strong><br>
-              <span style="color:#71717a; font-size:0.74rem;">Réf : ${item.ref} • Taille : ${item.size}</span>
-            </div>
-            <div>
-              <strong>${item.price} DH</strong>
-              <button onclick="removeCart(${idx})" style="color:var(--red); border:none; background:none; cursor:pointer; margin-left:8px; font-weight:900;">✕</button>
-            </div>
-          </div>
-        `).join('');
-      }
-      const totalDh = cart.reduce((s, x) => s + x.price, 0);
-      const totalEur = Math.ceil(totalDh / 10.5);
-      document.getElementById('sumDh').innerText = totalDh;
-      document.getElementById('sumEur').innerText = totalEur;
-      document.getElementById('cartModal').style.display = 'flex';
-    }
-
-    function removeCart(idx) {
-      cart.splice(idx, 1);
-      updateCartBadge();
-      openCart();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
-    }
-
-    function payWithPayPal(method) {
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const city = document.getElementById('custCity').value;
-      const addr = document.getElementById('custAddr').value.trim();
-
-      if (!cart.length) return alert("Votre panier est vide !");
-      if (!name || !phone || !addr) return alert("Veuillez remplir votre nom, téléphone et adresse de livraison au Maroc.");
-
-      const totalDh = cart.reduce((s, x) => s + x.price, 0);
-      const totalEur = Math.ceil(totalDh / 10.5);
-      const orderRef = "CMD-" + Math.floor(100000 + Math.random() * 900000);
-      const itemsSummary = cart.map(i => `• ${i.name} (${i.ref}) [${i.size}] - ${i.price} DH`).join('%0A');
-
-      // 1. Envoi des détails de livraison au Maroc (0782503255)
-      const msg = `🛍️ COMMANDE MEGA SHOP MA (${orderRef})%0A👤 Client : ${name}%0A📞 Tél : ${phone}%0A🏙️ Ville : ${city}%0A📍 Adresse : ${addr}%0A💳 Mode : ${method === 'card' ? 'Carte Bancaire via PayPal' : 'Compte PayPal'}%0A%0A📦 Articles :%0A${itemsSummary}%0A%0A💰 Total : ${totalDh} DH (${totalEur} €)`;
-      window.open(`https://wa.me/${MAROC_ORDER_PHONE}?text=${msg}`, '_blank');
-
-      // 2. Redirection vers PayPal Checkout (Compte PayPal ou Carte Bancaire Visa/Mastercard)
-      if (PAYPAL_ME_LINK && !PAYPAL_ME_LINK.includes("TON_FRERE")) {
-        window.location.href = `${PAYPAL_ME_LINK}/${totalEur}EUR`;
-      } else {
-        document.getElementById('ppBusinessEmail').value = PAYPAL_EMAIL;
-        document.getElementById('ppItemName').value = `Commande ${orderRef} - MEGA SHOP MA (${cart.length} article(s))`;
-        document.getElementById('ppAmountEur').value = totalEur;
-        document.getElementById('paypalCheckoutForm').submit();
-      }
-    }
-
-    // Flash Sale Countdown
-    let sec = 7 * 3600 + 54 * 60 + 59;
-    setInterval(() => {
-      if (sec > 0) sec--;
-      document.getElementById('hBox').innerText = String(Math.floor(sec / 3600)).padStart(2, '0');
-      document.getElementById('mBox').innerText = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-      document.getElementById('sBox').innerText = String(sec % 60).padStart(2, '0');
-    }, 1000);
-
-    renderCircles();
-    resetAndStream();
-  </script>
+    <div class="err" id="err" role="alert"></div>
+    <button class="go" id="go">Envoyer la commande</button>
+    <p class="note">Par PayPal, la commande est confirmée et expédiée une fois le paiement reçu.</p>`;
+  }
+  if (!$("dlg").open) $("dlg").showModal();
+}
+$("cartOpen").onclick = openCart;
+$("dlg").onclick = e => {
+  if (e.target === $("dlg") || e.target.closest("[data-close]")) return $("dlg").close();
+  const b = e.target.closest("[data-d]");
+  if (b){ const id=b.dataset.id; cart[id]=(cart[id]||0)+ +b.dataset.d; if(cart[id]<=0) delete cart[id]; save(); badge(); openCart(); }
+  if (e.target.id === "go") checkout();
+};
+
+function checkout(){
+  const name=$("cn").value.trim(), phone=$("cp").value.trim(), city=$("cc").value, addr=$("ca").value.trim();
+  const pm=document.querySelector('input[name="pm"]:checked').value;
+  if (!name || !addr) return $("err").textContent = "Écris ton nom et ton adresse de livraison.";
+  if (!/^(\+212|0)[5-7]\d{8}$/.test(phone.replace(/[\s.-]/g,""))) return $("err").textContent = "Numéro invalide. Exemple : 0612345678.";
+  const dh = totalDh(), eur = Math.ceil(dh/SHOP.dhPerEur);
+  const ref = "CMD-" + Date.now().toString(36).toUpperCase();
+  const items = lines().map(l => `- ${l.p.name} x${l.q} = ${l.p.price*l.q} DH`).join("\n");
+  const status = pm==="cod" ? "Paiement à la livraison" : "PayPal : à vérifier avant expédition";
+  const msg = `Commande ${ref}\nClient : ${name}\nTél : ${phone}\nVille : ${city}\nAdresse : ${addr}\nPaiement : ${status}\n\n${items}\n\nTotal : ${dh} DH (${eur} €)`;
+  const wa = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+  cart = {}; save(); badge();
+  if (pm === "paypal"){
+    window.open(wa, "_blank");
+    location.href = `https://paypal.me/${encodeURIComponent(SHOP.paypalUser)}/${eur}EUR`;
+  } else {
+    location.href = wa;
+  }
+}
+
+function parseCSV(t){const r=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f="";r.push(row);row=[]}else f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
+const priceFromEur = e => Math.ceil(((e + SHOP.shipEur) * SHOP.dhPerEur * (1 + SHOP.margin)) / 5) * 5;
+async function loadProducts(){
+  $("deliv").textContent = SHOP.delivery;
+  if (SHOP.sheetCsv){
+    try{
+      const res = await fetch(SHOP.sheetCsv); if(!res.ok) throw 0;
+      const rows = parseCSV(await res.text());
+      const h = rows.shift().map(x => x.trim().toLowerCase());
+      const num = v => parseFloat(String(v||"").replace(",","."));
+      const list = rows.map(r => { const o={}; h.forEach((k,i)=>o[k]=(r[i]||"").trim()); return o; })
+        .filter(o => o.nom && (o.actif||"").toLowerCase() !== "non")
+        .map((o,i) => { const dh=num(o.prix_dh), eur=num(o.prix_shein_eur);
+          return {id:o.id||("p"+i), cat:o.categorie||"Divers", name:o.nom, price: dh>0 ? dh : priceFromEur(eur), desc:o.description||"", img:o.image||""}; })
+        .filter(p => isFinite(p.price) && p.price>0);
+      if (list.length) PRODUCTS = list;
+    }catch(e){ console.warn("Sheet non chargé, produits d'exemple affichés"); }
+  }
+  renderCats(); renderGrid(); badge();
+}
+loadProducts();
+</script>
 </body>
 </html>
