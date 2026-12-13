@@ -24,8 +24,8 @@ main{max-width:1200px;margin:0 auto;padding:0 20px 60px}
 .count{color:var(--mute);font-size:.9rem;margin:4px 0 14px;font-family:system-ui,sans-serif}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.ph{aspect-ratio:1;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:2.5rem;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}
+.ph{position:relative;aspect-ratio:1;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:2.5rem;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .name{font-size:1rem}
 .desc{font-size:.85rem;color:var(--mute)}
@@ -45,12 +45,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .f label{font-size:.8rem;color:var(--mute);display:grid;gap:3px}
 .f input,.f select{padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pay{display:grid;gap:6px;margin:8px 0}
-.pay label{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
-.go{width:100%;padding:12px;border:0;background:var(--accent);color:#fff;border-radius:6px;font-weight:700;cursor:pointer}
+.go{display:block;width:100%;padding:12px;border:0;background:var(--accent);color:#fff;border-radius:6px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
 .err{color:#c0392b;font-size:.85rem;min-height:1.2em;margin-bottom:6px}
-.note{font-size:.78rem;color:var(--mute);margin-top:8px}
+.note{font-size:.78rem;color:var(--mute);margin:8px 0}
 .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer}
+#pp{min-height:60px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -77,18 +76,18 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script>
 /* ================= CONFIGURATION ================= */
 const SHOP = {
-  whatsapp: "212782503255",          // numéro qui reçoit les commandes (format international, sans +)
-  paypalUser: "TON_PSEUDO_PAYPAL",   // ton lien paypal.me/TON_PSEUDO_PAYPAL
-  sheetCsv: "",                      // lien CSV de ton Google Sheet (optionnel)
-  shipEur: 4,                        // frais d'envoi par article (en €), utilisé avec le Sheet
-  margin: 0.35,                      // ta marge : 0.35 = 35%, utilisée avec le Sheet
+  whatsapp: "212782503255",            // numéro qui reçoit les commandes (format international, sans +)
+  paypalClientId: "TON_CLIENT_ID_PAYPAL", // Client ID PayPal (voir instructions)
+  sheetCsv: "",                        // lien CSV de ton Google Sheet (optionnel)
+  shipEur: 4,                          // frais d'envoi par article (en €), utilisé avec le Sheet
+  margin: 0.35,                        // ta marge : 0.35 = 35%, utilisée avec le Sheet
   delivery: "Livraison estimée : 10 à 14 jours après confirmation de la commande.",
-  dhPerEur: 10.5,                    // taux de conversion DH -> EUR
+  dhPerEur: 10.5,                      // taux de conversion DH -> EUR
   cities: ["Casablanca","Rabat","Marrakech","Tanger","Fès","Agadir","Meknès","Oujda","Tétouan"]
 };
 
 /* ====== PRODUITS FEMME (prix estimés : vérifie-les avant de vendre) ======
-   img = lien vers TA photo (ou "" pour un emplacement vide). */
+   img = lien vers TA photo. Si vide, le site cherche images/ID.jpg */
 let PRODUCTS = [
   {id:1, cat:"Bijoux", name:"Créoles dorées lot de 3", price:29, desc:"Légères, finition dorée.", img:""},
   {id:2, cat:"Bijoux", name:"Collier pendentif en acier", price:39, desc:"Hypoallergénique, ne ternit pas.", img:""},
@@ -124,14 +123,16 @@ let PRODUCTS = [
 /* ================================================= */
 
 const $ = id => document.getElementById(id);
+const ICONS = {Bijoux:"💍",Cheveux:"💇‍♀️",Beauté:"💄",Sacs:"👜",Mode:"👗"};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cat = "Tout", cart = {};
+let cat = "Tout", cart = {}, F = {}, pending = null;
 try { cart = JSON.parse(localStorage.getItem("cart") || "{}"); } catch(e) {}
 const save = () => { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch(e) {} };
 const byId = id => PRODUCTS.find(p => String(p.id) === String(id));
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const lines = () => Object.entries(cart).map(([id,q]) => ({p:byId(id), q})).filter(l => l.p);
 const totalDh = () => lines().reduce((s,l) => s + l.p.price*l.q, 0);
+const toEur = dh => (Math.ceil(dh / SHOP.dhPerEur * 100) / 100).toFixed(2);
 
 function renderCats(){
   const list = ["Tout", ...new Set(PRODUCTS.map(p => p.cat))];
@@ -146,7 +147,7 @@ function renderGrid(){
   $("count").textContent = list.length + (list.length>1 ? " articles" : " article");
   $("grid").innerHTML = list.length ? list.map(p => `
     <div class="card">
-      <div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : "🛍️"}</div>
+      <div class="ph">${ICONS[p.cat]||"🛍️"}<img src="${esc(p.img||('images/'+p.id+'.jpg'))}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()"></div>
       <div class="info">
         <div class="name">${esc(p.name)}</div>
         <div class="desc">${esc(p.desc)}</div>
@@ -170,55 +171,109 @@ function openCart(){
     ${L.map(l => `<div class="line"><span>${esc(l.p.name)}</span>
       <span class="qty"><button data-d="-1" data-id="${l.p.id}" aria-label="Moins">−</button>${l.q}<button data-d="1" data-id="${l.p.id}" aria-label="Plus">+</button></span>
       <strong>${l.p.price*l.q} DH</strong></div>`).join("")}
-    <div class="total"><span>Total</span><span>${totalDh()} DH (≈ ${Math.ceil(totalDh()/SHOP.dhPerEur)} €)</span></div>
+    <div class="total"><span>Total</span><span>${totalDh()} DH (${toEur(totalDh())} €)</span></div>
     <div class="f">
       <div class="row2">
-        <label>Nom complet<input id="cn" autocomplete="name"></label>
-        <label>Téléphone<input id="cp" type="tel" autocomplete="tel" placeholder="06XXXXXXXX"></label>
+        <label>Nom complet<input id="cn" autocomplete="name" value="${esc(F.cn||'')}"></label>
+        <label>Téléphone<input id="cp" type="tel" autocomplete="tel" placeholder="06XXXXXXXX" value="${esc(F.cp||'')}"></label>
       </div>
       <div class="row2">
         <label>Ville<select id="cc">${SHOP.cities.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
-        <label>Adresse<input id="ca" autocomplete="street-address"></label>
+        <label>Adresse<input id="ca" autocomplete="street-address" value="${esc(F.ca||'')}"></label>
       </div>
     </div>
-    <div class="pay">
-      <label><input type="radio" name="pm" value="cod" checked> Paiement à la livraison</label>
-      <label><input type="radio" name="pm" value="paypal"> PayPal (en euros)</label>
-    </div>
     <div class="err" id="err" role="alert"></div>
-    <button class="go" id="go">Envoyer la commande</button>
-    <p class="note">Par PayPal, la commande est confirmée et expédiée une fois le paiement reçu.</p>`;
+    <div id="pp"></div>
+    <p class="note">Paiement sécurisé par PayPal ou carte bancaire (aucun compte PayPal nécessaire). Le montant est débité en euros. Ta commande est préparée dès réception du paiement.</p>`;
+    if (F.cc) $("cc").value = F.cc;
+    mountPay();
   }
   if (!$("dlg").open) $("dlg").showModal();
 }
 $("cartOpen").onclick = openCart;
+$("dlg").addEventListener("input", e => { if (e.target.id) F[e.target.id] = e.target.value; });
+$("dlg").addEventListener("change", e => { if (e.target.id) F[e.target.id] = e.target.value; });
 $("dlg").onclick = e => {
   if (e.target === $("dlg") || e.target.closest("[data-close]")) return $("dlg").close();
   const b = e.target.closest("[data-d]");
   if (b){ const id=b.dataset.id; cart[id]=(cart[id]||0)+ +b.dataset.d; if(cart[id]<=0) delete cart[id]; save(); badge(); openCart(); }
-  if (e.target.id === "go") checkout();
 };
 
-function checkout(){
-  const name=$("cn").value.trim(), phone=$("cp").value.trim(), city=$("cc").value, addr=$("ca").value.trim();
-  const pm=document.querySelector('input[name="pm"]:checked').value;
-  if (!name || !addr) return $("err").textContent = "Écris ton nom et ton adresse de livraison.";
-  if (!/^(\+212|0)[5-7]\d{8}$/.test(phone.replace(/[\s.-]/g,""))) return $("err").textContent = "Numéro invalide. Exemple : 0612345678.";
-  const dh = totalDh(), eur = Math.ceil(dh/SHOP.dhPerEur);
-  const ref = "CMD-" + Date.now().toString(36).toUpperCase();
-  const items = lines().map(l => `- ${l.p.name} x${l.q} = ${l.p.price*l.q} DH`).join("\n");
-  const status = pm==="cod" ? "Paiement à la livraison" : "PayPal : à vérifier avant expédition";
-  const msg = `Commande ${ref}\nClient : ${name}\nTél : ${phone}\nVille : ${city}\nAdresse : ${addr}\nPaiement : ${status}\n\n${items}\n\nTotal : ${dh} DH (${eur} €)`;
-  const wa = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
-  cart = {}; save(); badge();
-  if (pm === "paypal"){
-    window.open(wa, "_blank");
-    location.href = `https://paypal.me/${encodeURIComponent(SHOP.paypalUser)}/${eur}EUR`;
-  } else {
-    location.href = wa;
-  }
+/* ---------- PAIEMENT PAYPAL / CARTE ---------- */
+function readForm(){
+  const g = id => ($(id) ? $(id).value : "").trim();
+  const name=g("cn"), phone=g("cp"), city=g("cc"), addr=g("ca");
+  if (!name || !addr) return {error:"Écris ton nom et ton adresse de livraison."};
+  if (!/^(\+212|0)[5-7]\d{8}$/.test(phone.replace(/[\s.-]/g,""))) return {error:"Numéro invalide. Exemple : 0612345678."};
+  return {name, phone, city, addr, ref:"CMD-" + Date.now().toString(36).toUpperCase()};
 }
 
+function loadPayPal(){
+  if (window.paypal) return Promise.resolve();
+  if (!SHOP.paypalClientId || SHOP.paypalClientId.startsWith("TON_")) return Promise.reject(new Error("config"));
+  return new Promise((ok, ko) => {
+    const s = document.createElement("script");
+    s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(SHOP.paypalClientId) + "&currency=EUR&components=buttons&locale=fr_FR";
+    s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+}
+
+function mountPay(){
+  const box = $("pp"); if (!box) return;
+  loadPayPal().then(() => {
+    paypal.Buttons({
+      style: {layout:"vertical", shape:"rect", label:"pay"},
+      onClick: (d, a) => {
+        const f = readForm();
+        if (f.error){ $("err").textContent = f.error; return a.reject(); }
+        $("err").textContent = ""; pending = f; return a.resolve();
+      },
+      createOrder: (d, a) => {
+        const dh = totalDh();
+        pending.dh = dh; pending.eur = toEur(dh);
+        pending.items = lines().map(l => `- ${l.p.name} x${l.q} = ${l.p.price*l.q} DH`).join("\n");
+        const note = `${pending.ref} ${pending.name} ${pending.phone} ${pending.city} ${pending.addr}`.slice(0,127);
+        return a.order.create({
+          purchase_units: [{
+            description: note,
+            custom_id: `${pending.phone} ${pending.city}`.slice(0,127),
+            invoice_id: pending.ref,
+            amount: {currency_code:"EUR", value: pending.eur}
+          }],
+          application_context: {shipping_preference:"NO_SHIPPING", brand_name:"Ma Boutique"}
+        });
+      },
+      onApprove: async (d, a) => {
+        try {
+          const r = await a.order.capture();
+          if (r.status !== "COMPLETED") throw new Error("status");
+          const cap = r.purchase_units[0].payments.captures[0];
+          done(pending, cap.id);
+        } catch(e){
+          $("err").textContent = "Le paiement n'a pas pu être confirmé. Vérifie ton compte PayPal avant de réessayer, ou écris-nous sur WhatsApp.";
+        }
+      },
+      onCancel: () => { $("err").textContent = "Paiement annulé. Ton panier est conservé."; },
+      onError: () => { $("err").textContent = "Erreur de paiement. Vérifie ton compte avant de réessayer, ou écris-nous sur WhatsApp."; }
+    }).render("#pp");
+  }).catch(() => {
+    box.innerHTML = '<p class="err">Le paiement en ligne n\'est pas encore disponible. Réessaie plus tard.</p>';
+  });
+}
+
+function done(o, txId){
+  const msg = `Commande PAYÉE ${o.ref}\nPayPal ID : ${txId}\nClient : ${o.name}\nTél : ${o.phone}\nVille : ${o.city}\nAdresse : ${o.addr}\n\n${o.items}\n\nTotal : ${o.dh} DH (${o.eur} €)`;
+  const wa = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+  cart = {}; save(); badge(); F = {};
+  $("dbox").innerHTML = `<h2>Paiement reçu ✓</h2>
+    <p>Merci ${esc(o.name)} ! Ta référence : <strong>${esc(o.ref)}</strong></p>
+    <p class="note">Dernière étape : appuie sur le bouton ci-dessous pour nous envoyer les détails de ta commande sur WhatsApp. Nous préparons ensuite l'envoi.</p>
+    <a class="go" href="${wa}" target="_blank" rel="noopener">Envoyer ma commande sur WhatsApp</a>
+    <button class="go" style="background:var(--ink)" data-close>Fermer</button>`;
+}
+
+/* ---------- GOOGLE SHEET (optionnel) ---------- */
 function parseCSV(t){const r=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f="";r.push(row);row=[]}else f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
 const priceFromEur = e => Math.ceil(((e + SHOP.shipEur) * SHOP.dhPerEur * (1 + SHOP.margin)) / 5) * 5;
 async function loadProducts(){
