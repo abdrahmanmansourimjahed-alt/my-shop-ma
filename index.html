@@ -25,7 +25,6 @@
             color: var(--primary);
         }
 
-        /* Header Style SHEIN */
         header {
             position: sticky;
             top: 0;
@@ -91,7 +90,6 @@
             border-radius: 10px;
         }
 
-        /* Categories Bar */
         .categories {
             display: flex;
             justify-content: center;
@@ -118,7 +116,6 @@
             border-color: var(--primary);
         }
 
-        /* Main Grid */
         .container {
             max-width: 1400px;
             margin: 20px auto;
@@ -140,7 +137,6 @@
             gap: 18px;
         }
 
-        /* Product Card */
         .product-card {
             background: #fff;
             transition: transform 0.2s;
@@ -248,7 +244,6 @@
             border-color: var(--primary);
         }
 
-        /* Cart Drawer */
         .cart-modal {
             display: none;
             position: fixed;
@@ -339,7 +334,6 @@
     <div class="products-grid" id="productsGrid"></div>
 </div>
 
-<!-- Panier -->
 <div class="cart-modal" id="cartModal">
     <div class="cart-content">
         <div class="cart-header">
@@ -358,7 +352,6 @@
 </div>
 
 <script>
-    // Liste des produits extraits de tes captures (Sans doublons + Prix ajustés en DH)
     const products = [
         // Pantalons & Jeans
         { id: 1, brand: "DAZY", title: "Jeans en denim à jambes larges taille haute", category: "Pantalons & Jeans", price: 249, oldPrice: 310, tag: "Trends", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&q=80" },
@@ -416,7 +409,27 @@
         { id: 45, brand: "Valmera", title: "Manteau d'hiver bicolore noir et blanc", category: "Ensembles & Vestes", price: 399, oldPrice: 480, tag: "Luxe", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80" },
         { id: 46, brand: "INAWLY", title: "Set Top à col montant et pantalon large", category: "Ensembles & Vestes", price: 339, oldPrice: null, tag: "2 PCS", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80" },
         { id: 47, brand: "Zanirela", title: "Manteau élégant à col fourrure hiver", category: "Ensembles & Vestes", price: 389, oldPrice: 460, tag: "Chaud", img: "https://images.unsplash.com/photo-1544441893-675973e31985?w=500&q=80" },
-        { id: 48, brand: "DAZY", title: "Veste en similicuir col montant ajustée", category: "Ensembles & Vestes", price: 279, oldPrice: 330, tag: "Trends", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80" }
+        { id: 48, brand: "DAZY", title: "Veste en similicuir col montant ajustée", category: "Ensembles & Vestes", price: 279, oldPrice: 330, tag: "Trends", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80" },
+
+        // ===== Nouveaux produits (depuis la capture) : images dans le dossier images/ =====
+        { id: 49, brand: "SHEIN", title: "Pantalon droit femme Automne/Hiver", category: "Pantalons & Jeans", price: 467, oldPrice: null, tag: "Trends", img: "images/p49.jpg" },
+        { id: 50, brand: "DAZY", title: "Jeans en denim à jambes larges", category: "Pantalons & Jeans", price: 861, oldPrice: null, tag: "Trends", img: "images/p50.jpg" },
+        { id: 51, brand: "Plussiva", title: "Combinaison de maternité", category: "Ensembles & Vestes", price: 473, oldPrice: null, tag: "Nouveau", img: "images/p51.jpg" },
+        { id: 52, brand: "IslaSuriya", title: "T-shirt décontracté imprimé graphique", category: "Tops & Chemises", price: 271, oldPrice: null, tag: "Nouveau", img: "images/p52.jpg" },
+        { id: 53, brand: "Plussiva", title: "Pantalon long naturel", category: "Pantalons & Jeans", price: 524, oldPrice: null, tag: "Trends", img: "images/p53.jpg" },
+        { id: 54, brand: "Modmaine", title: "Lot d'été de 3 débardeurs", category: "Tops & Chemises", price: 631, oldPrice: null, tag: "3 PCS", img: "images/p54.jpg" },
+        { id: 55, brand: "DAZY", title: "Jean droit ample à taille haute", category: "Pantalons & Jeans", price: 980, oldPrice: null, tag: "Trends", img: "images/p55.jpg" },
+        { id: 56, brand: "DAZY", title: "Jean denim décontracté à jambes larges", category: "Pantalons & Jeans", price: 1087, oldPrice: null, tag: "Trends", img: "images/p56.jpg" },
+        { id: 57, brand: "DAZY", title: "Pantalon large plissé de couleur unie", category: "Pantalons & Jeans", price: 819, oldPrice: null, tag: "Trends", img: "images/p57.jpg" },
+        { id: 58, brand: "SHEIN", title: "Pull femme mode de Noël", category: "Pulls & Sweats", price: 675, oldPrice: null, tag: "Noël", img: "images/p58.jpg" },
+        { id: 59, brand: "DAZY", title: "Pull 2 en 1 couleur unie", category: "Pulls & Sweats", price: 527, oldPrice: null, tag: "Trends", img: "images/p59.jpg" },
+        { id: 60, brand: "SHEIN", title: "Pantalon long de maternité", category: "Pantalons & Jeans", price: 558, oldPrice: null, tag: "Nouveau", img: "images/p60.jpg" },
+        { id: 61, brand: "DAZY", title: "Pull à manches longues style coréen", category: "Pulls & Sweats", price: 794, oldPrice: null, tag: "Trends", img: "images/p61.jpg" },
+        { id: 62, brand: "INAWLY", title: "Sweat-shirt décontracté pour femme", category: "Pulls & Sweats", price: 535, oldPrice: null, tag: "Confort", img: "images/p62.jpg" },
+        { id: 63, brand: "DAZY", title: "T-shirt femme ajusté col carré", category: "Tops & Chemises", price: 417, oldPrice: null, tag: "Trends", img: "images/p63.jpg" },
+        { id: 64, brand: "SHEIN", title: "Pull oversize col en V coupe slim", category: "Pulls & Sweats", price: 670, oldPrice: null, tag: "Trends", img: "images/p64.jpg" },
+        { id: 65, brand: "SHEIN EZwear", title: "Sweat-shirt ample à épaules tombantes", category: "Pulls & Sweats", price: 381, oldPrice: null, tag: "Trends", img: "images/p65.jpg" },
+        { id: 66, brand: "SHEIN", title: "Pantalon de yoga évasé taille haute", category: "Pantalons & Jeans", price: 439, oldPrice: null, tag: "Trends", img: "images/p66.jpg" }
     ];
 
     let currentCategory = 'ALL';
@@ -425,13 +438,13 @@
     function renderProducts(list) {
         const grid = document.getElementById('productsGrid');
         document.getElementById('productCount').textContent = `${list.length} articles disponibles`;
-        
+
         grid.innerHTML = list.map(p => `
             <div class="product-card">
                 <div>
                     <div class="img-wrapper">
                         ${p.tag ? `<span class="badge-tag ${p.tag.includes('%') ? 'badge-discount' : ''}">${p.tag}</span>` : ''}
-                        <img src="${p.img}" alt="${p.title}" loading="lazy">
+                        <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400?text=V%C3%AAtu'">
                     </div>
                     <div class="product-info">
                         <div class="brand-name">${p.brand}</div>
@@ -520,7 +533,6 @@
         toggleCart();
     }
 
-    // Initialisation
     renderProducts(products);
     updateCartUI();
 </script>
