@@ -1,67 +1,793 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHEIN STYLE MA | الموضة العالمية في المغرب</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root { --black: #000000; --red: #e60023; --gold: #f59e0b; --gray: #f6f6f6; --text: #222222; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background: #fff; color: var(--text); padding-bottom: 80px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEGA SHOP MA | Meilleures Offres SHEIN, Amazon & Alibaba au Maroc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #111111;
+      --red: #e60023;
+      --orange: #ff6a00;
+      --gold: #f59e0b;
+      --green: #16a34a;
+      --gray: #f5f5f7;
+      --text: #1d1d1f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Cairo', sans-serif; }
+    body { background: #ffffff; color: var(--text); padding-bottom: 70px; }
 
-        /* Top Promo Bar */
-        .promo-bar { background: var(--black); color: #fff; text-align: center; padding: 8px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px; }
-        .promo-bar span { color: #ff4d4f; animation: blink 1.5s infinite; }
-        @keyframes blink { 50% { opacity: 0.5; } }
+    /* Top Promo Bar */
+    .top-bar {
+      background: var(--black);
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-bar .badge-cod {
+      background: var(--green);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+    }
 
-        /* Main Header */
-        header { position: sticky; top: 0; background: #fff; z-index: 1000; border-bottom: 1px solid #eee; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.8rem; font-weight: 900; letter-spacing: 3px; color: var(--black); }
-        .search-bar { flex: 1; max-width: 450px; margin: 0 20px; position: relative; }
-        .search-bar input { width: 100%; padding: 9px 15px; border: 2px solid var(--black); border-radius: 25px; outline: none; font-size: 0.9rem; }
-        .nav-actions { display: flex; gap: 10px; align-items: center; }
-        .nav-btn { background: none; border: 1px solid #ddd; padding: 8px 14px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.85rem; transition: 0.2s; }
-        .nav-btn.active, .nav-btn:hover { background: var(--black); color: #fff; border-color: var(--black); }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--black);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .logo span { color: var(--orange); }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 480px;
+      display: flex;
+      border: 2px solid var(--black);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 9px 14px;
+      outline: none;
+      font-size: 0.9rem;
+    }
+    .search-box button {
+      background: var(--black);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-btn {
+      background: var(--black);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn:hover { background: var(--orange); }
+    .cart-btn {
+      position: relative;
+      background: var(--gray);
+      border: 1px solid #ddd;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-count {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 50%;
+    }
 
-        /* Categories Bar */
-        .cat-bar { display: flex; justify-content: center; gap: 15px; padding: 12px; background: #fff; border-bottom: 1px solid #f0f0f0; overflow-x: auto; }
-        .cat-item { cursor: pointer; font-weight: 700; font-size: 0.95rem; padding: 5px 12px; border-radius: 4px; white-space: nowrap; }
-        .cat-item.active { color: var(--red); border-bottom: 3px solid var(--red); }
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #111111 0%, #2b1d0e 50%, #ff6a00 100%);
+      color: #fff;
+      padding: 35px 20px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.85rem; font-weight: 900; margin-bottom: 8px; }
+    .hero p { font-size: 0.98rem; color: #f3f4f6; margin-bottom: 16px; }
+    .flash-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.65);
+      border: 1px solid var(--gold);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .timer-num {
+      background: var(--red);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 900;
+    }
 
-        /* Hero Banner */
-        .hero { background: linear-gradient(135deg, #111 0%, #333 100%); color: #fff; padding: 40px 20px; text-align: center; position: relative; overflow: hidden; }
-        .hero-tag { background: var(--red); padding: 4px 12px; font-size: 0.8rem; font-weight: 900; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
-        .hero h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: 10px; }
-        .hero p { color: #ddd; font-size: 1rem; margin-bottom: 20px; }
-        .hero-cta { background: #fff; color: var(--black); padding: 12px 30px; font-weight: 900; border: none; border-radius: 30px; font-size: 1rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    /* Trust Features */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      max-width: 1200px;
+      margin: -18px auto 15px;
+      padding: 0 20px;
+    }
+    .trust-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 12px 15px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
 
-        /* Flash Sale Timer */
-        .flash-header { max-width: 1250px; margin: 25px auto 15px; padding: 0 15px; display: flex; justify-content: space-between; align-items: center; }
-        .flash-title { font-size: 1.4rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
-        .timer { background: var(--black); color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; }
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 15px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .cat-btn {
+      background: var(--gray);
+      border: 1px solid #e5e7eb;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .cat-btn.active {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
 
-        /* Product Grid (SHEIN Style) */
-        .container { max-width: 1250px; margin: 0 auto; padding: 0 15px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 15px; }
-        .product-card { background: #fff; border-radius: 8px; overflow: hidden; transition: 0.3s; position: relative; border: 1px solid #f2f2f2; }
-        .product-card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-        .discount-badge { position: absolute; top: 8px; left: 8px; background: var(--red); color: #fff; font-weight: 900; font-size: 0.75rem; padding: 3px 7px; border-radius: 3px; z-index: 2; }
-        .source-badge { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 3px; font-weight: 700; z-index: 2; }
-        .img-box { width: 100%; height: 270px; overflow: hidden; background: #f9f9f9; position: relative; }
-        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
-        .product-card:hover .img-box img { transform: scale(1.06); }
-        .quick-add { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); color: var(--black); border: 1px solid var(--black); padding: 7px 20px; border-radius: 20px; font-weight: 800; font-size: 0.85rem; cursor: pointer; opacity: 0; transition: 0.3s; width: 85%; }
-        .product-card:hover .quick-add { opacity: 1; }
-        .info { padding: 10px; }
-        .p-title { font-size: 0.88rem; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
-        .price-box { display: flex; align-items: baseline; gap: 8px; }
-        .new-price { font-size: 1.15rem; font-weight: 900; color: var(--red); }
-        .old-price { font-size: 0.8rem; color: #999; text-decoration: line-through; }
-        .rating { font-size: 0.75rem; color: #666; margin-top: 4px; }
-        .rating span { color: var(--gold); }
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      padding: 15px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.09);
+    }
+    .card-img {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background: #f9fafb;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .source-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .discount-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .card-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .rating {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .rating span { color: #6b7280; font-weight: 600; }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .price {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--red);
+    }
+    .old-price {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+    .add-btn {
+      flex: 1;
+      background: var(--black);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .buy-now-btn {
+      flex: 1;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .add-btn:hover { opacity: 0.88; }
+    .buy-now-btn:hover { background: #e05d00; }
 
-        /* Sections */
-        .section { display: none; }
-        .section.active
+    /* Modal Checkout */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+    .modal-content {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 14px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.9rem;
+    }
+    .cod-notice {
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .form-group { margin-top: 10px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .submit-cod {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    .submit-wa {
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span id="topPromoText">🔥 Méga Soldes jusqu'à -60% sur les articles les plus vendus !</span>
+    <span class="badge-cod" id="topCodBadge">✓ Paiement à la livraison SANS CARTE 🇲🇦</span>
+  </div>
+
+  <header>
+    <a href="#" class="logo">MEGA<span>SHOP</span> MA</a>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Rechercher montre, écouteurs, robe, sac..." onkeyup="renderProducts()">
+      <button onclick="renderProducts()" id="searchBtn">Chercher</button>
+    </div>
+    <div class="header-actions">
+      <button class="lang-btn" onclick="toggleLang()" id="langToggleBtn">🌐 العربية</button>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 <span id="cartLabel">Panier</span> <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1 id="heroTitle">Les Meilleurs Produits SHEIN, Amazon & Alibaba au Maroc !</h1>
+    <p id="heroSub">Commandez maintenant et payez en espèces uniquement à la livraison devant votre porte.</p>
+    <div class="flash-timer">
+      <span id="timerLabel">⚡ Fin de l'offre dans :</span>
+      <span class="timer-num" id="timer">04:59:59</span>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="trust-card" id="trust1">💵 Paiement 100% à la livraison (Sans carte)</div>
+    <div class="trust-card" id="trust2">🚚 Livraison rapide 24h à 48h partout au Maroc</div>
+    <div class="trust-card" id="trust3">📦 Vérifiez votre colis avant de payer</div>
+    <div class="trust-card" id="trust4">⭐ Top ventes mondiales garanties</div>
+  </div>
+
+  <div class="categories" id="categoriesBar"></div>
+
+  <div class="products-grid" id="productsGrid"></div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Finaliser la commande (Paiement à la livraison)</h3>
+        <button class="close-btn" onclick="closeCart()">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top:12px; font-weight:900; font-size:1.1rem; display:flex; justify-content:space-between;">
+        <span id="totalLabel">Total à payer :</span>
+        <span style="color:var(--red);"><span id="cartTotal">0</span> DH (<span id="freeShipLabel">Livraison Gratuite</span>)</span>
+      </div>
+
+      <div class="cod-notice" id="codNotice">
+        🔒 Aucune carte bancaire requise ! Vous payez en cash au livreur à la réception.
+      </div>
+
+      <div class="form-group">
+        <label id="lblName">Nom complet :</label>
+        <input type="text" id="custName" placeholder="Ex: Youssef Alami">
+      </div>
+      <div class="form-group">
+        <label id="lblPhone">Numéro de téléphone (WhatsApp) :</label>
+        <input type="tel" id="custPhone" placeholder="06XXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label id="lblCity">Ville :</label>
+        <select id="custCity">
+          <option value="Casablanca">Casablanca / الدار البيضاء</option>
+          <option value="Tanger">Tanger / طنجة</option>
+          <option value="Rabat">Rabat / الرباط</option>
+          <option value="Marrakech">Marrakech / مراكش</option>
+          <option value="Fès">Fès / فاس</option>
+          <option value="Agadir">Agadir / أكادير</option>
+          <option value="Meknès">Meknès / مكناس</option>
+          <option value="Oujda">Oujda / وجدة</option>
+          <option value="Tétouan">Tétouan / تطوان</option>
+          <option value="Autre ville">Autre ville / مدينة أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label id="lblAddress">Adresse ou Quartier :</label>
+        <input type="text" id="custAddress" placeholder="Ex: Quartier Maarif, Rue...">
+      </div>
+
+      <button class="submit-cod" onclick="submitOrder()" id="btnConfirmCod">✓ Confirmer la commande (Paiement à la livraison)</button>
+      <button class="submit-wa" onclick="orderWhatsApp()" id="btnOrderWa">📲 Commander directement sur WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "212600000000"; // Remplacez par votre numéro WhatsApp
+    let lang = "fr";
+    let currentCat = "all";
+    let cart = [];
+
+    const uiText = {
+      fr: {
+        topPromo: "🔥 Méga Soldes jusqu'à -60% sur les articles les plus vendus !",
+        topCod: "✓ Paiement à la livraison SANS CARTE 🇲🇦",
+        searchPh: "Rechercher montre, écouteurs, robe, sac...",
+        searchBtn: "Chercher",
+        langBtn: "🌐 العربية",
+        cartLabel: "Panier",
+        heroTitle: "Les Meilleurs Produits SHEIN, Amazon & Alibaba au Maroc !",
+        heroSub: "Commandez maintenant et payez en espèces uniquement à la livraison devant votre porte.",
+        timerLabel: "⚡ Fin de l'offre dans :",
+        trust1: "💵 Paiement 100% à la livraison (Sans carte)",
+        trust2: "🚚 Livraison rapide 24h à 48h partout au Maroc",
+        trust3: "📦 Vérifiez votre colis avant de payer",
+        trust4: "⭐ Top ventes mondiales garanties",
+        cats: [
+          { id: "all", label: "🔥 Tout (Top Ventes)" },
+          { id: "amazon", label: "🎧 High-Tech Amazon" },
+          { id: "shein", label: "👗 Mode & Sacs SHEIN" },
+          { id: "alibaba", label: "🏠 Gadgets Alibaba" }
+        ],
+        addBtn: "+ Panier",
+        buyBtn: "Commander",
+        currency: "DH",
+        reviews: "avis",
+        modalTitle: "Finaliser la commande (Paiement à la livraison)",
+        totalLabel: "Total à payer :",
+        freeShip: "Livraison Gratuite",
+        codNotice: "🔒 Aucune carte bancaire requise ! Vous payez en cash au livreur à la réception.",
+        lblName: "Nom complet :",
+        phName: "Ex: Youssef Alami",
+        lblPhone: "Numéro de téléphone (WhatsApp) :",
+        lblCity: "Ville :",
+        lblAddress: "Adresse ou Quartier :",
+        phAddress: "Ex: Quartier Maarif, Rue...",
+        btnConfirm: "✓ Confirmer la commande (Paiement à la livraison)",
+        btnWa: "📲 Commander directement sur WhatsApp",
+        emptyCart: "Votre panier est vide. Choisissez un produit pour commander."
+      },
+      ar: {
+        topPromo: "🔥 تخفيضات كبرى تصل إلى -60% على أكثر المنتجات طلباً !",
+        topCod: "✓ الدفع عند الاستلام بلا كارط بنكية 🇲🇦",
+        searchPh: "ابحث عن ساعة ذكية، سماعات، فستان، حقيبة...",
+        searchBtn: "بحث",
+        langBtn: "🌐 Français",
+        cartLabel: "السلة",
+        heroTitle: "أفضل منتجات SHEIN و Amazon و Alibaba بين يديك في المغرب !",
+        heroSub: "اطلب الآن وادفع نقداً فقط عند استلام الطلب أمام باب منزلك.",
+        timerLabel: "⚡ ينتهي العرض خلال :",
+        trust1: "💵 الدفع 100% عند الاستلام (بلا كارط)",
+        trust2: "🚚 توصيل سريع 24 إلى 48 ساعة لجميع المدن",
+        trust3: "📦 معاينة المنتج قبل الدفع",
+        trust4: "⭐ أكثر المنتجات مبيعاً عالمياً",
+        cats: [
+          { id: "all", label: "🔥 الكل (الأكثر مبيعاً)" },
+          { id: "amazon", label: "🎧 إلكترونيات Amazon" },
+          { id: "shein", label: "👗 موضة وحقائب SHEIN" },
+          { id: "alibaba", label: "🏠 أدوات ذكية Alibaba" }
+        ],
+        addBtn: "+ للسلة",
+        buyBtn: "اطلب الآن",
+        currency: "درهم",
+        reviews: "تقييم",
+        modalTitle: "إتمام الطلب (الدفع عند الاستلام)",
+        totalLabel: "المجموع الإجمالي :",
+        freeShip: "توصيل مجاني",
+        codNotice: "🔒 لا تحتاج لبطاقة بنكية ! ستدفع المبلغ نقداً للموزع عند استلام طلبيتك.",
+        lblName: "الاسم الكامل :",
+        phName: "مثال: يوسف العلمي",
+        lblPhone: "رقم الهاتف (واتساب) :",
+        lblCity: "المدينة :",
+        lblAddress: "العنوان أو الحي :",
+        phAddress: "مثال: حي المعاريف، شارع...",
+        btnConfirm: "✓ تأكيد الطلب الآن (الدفع عند الاستلام)",
+        btnWa: "📲 إرسال الطلب مباشرة عبر واتساب",
+        emptyCart: "السلة فارغة حالياً، اختر منتجاً للطلب."
+      }
+    };
+
+    const products = [
+      { id: 1, title_fr: "Montre Connectée Ultra Series 9 Étanche Appels Bluetooth", title_ar: "ساعة ذكية Ultra Series 9 مقاومة للماء مع مكالمات بلوتوث", cat: "amazon", source: "Amazon Best Seller", price: 249, old: 450, discount: "-45%", rating: "4.9 (1,420)", img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&q=80" },
+      { id: 2, title_fr: "Écouteurs Sans Fil Pro Réduction de Bruit 30h Autonomie", title_ar: "سماعات لاسلكية Pro بعزل الضوضاء وبطارية 30 ساعة", cat: "amazon", source: "Amazon Choice", price: 199, old: 380, discount: "-48%", rating: "4.8 (2,150)", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80" },
+      { id: 3, title_fr: "Robe de Soirée Élégante Coupe Moderne Collection Saison", title_ar: "فستان سهرة أنيق بقصة عصرية فاخرة (تشكيلة الموسم)", cat: "shein", source: "SHEIN Hot", price: 239, old: 399, discount: "-40%", rating: "4.9 (980)", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80" },
+      { id: 4, title_fr: "Sac à Main Femme Cuir Classique avec Chaîne Dorée", title_ar: "حقيبة يد نسائية جلدية كلاسيكية بسلسلة ذهبية", cat: "shein", source: "SHEIN Top", price: 179, old: 310, discount: "-42%", rating: "4.7 (860)", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80" },
+      { id: 5, title_fr: "Mini Blender Portable USB Rechargeable Sport & Voyage", title_ar: "خلاط عصائر محمول USB قابل للشحن للسفر والرياضة", cat: "alibaba", source: "Alibaba Trending", price: 149, old: 260, discount: "-43%", rating: "4.8 (1,120)", img: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500&q=80" },
+      { id: 6, title_fr: "Lampe de Chevet LED Intelligente Chargeur Sans Fil & Réveil", title_ar: "مصباح ليلي ذكي LED بشحن لاسلكي وساعة منبه", cat: "alibaba", source: "Alibaba Viral", price: 219, old: 390, discount: "-44%", rating: "4.9 (740)", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80" },
+      { id: 7, title_fr: "Ensemble Casual Femme Été Confortable & Chic", title_ar: "طقم ملابس كاجوال صيفي مريح وعصري للنساء", cat: "shein", source: "SHEIN Style", price: 209, old: 340, discount: "-38%", rating: "4.8 (650)", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" },
+      { id: 8, title_fr: "Power Bank Rapide 20000mAh Écran Digital Universel", title_ar: "باور بانك سريع 20000mAh بشاشة رقمية لجميع الهواتف", cat: "amazon", source: "Amazon Top", price: 229, old: 400, discount: "-43%", rating: "4.9 (1,890)", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500&q=80" },
+      { id: 9, title_fr: "Lunettes de Soleil Luxe Monture Moderne Protection UV400", title_ar: "نظارات شمسية فاخرة بإطار عصري وحماية UV400", cat: "shein", source: "SHEIN Best", price: 119, old: 220, discount: "-46%", rating: "4.7 (530)", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&q=80" },
+      { id: 10, title_fr: "Mini Aspirateur Sans Fil Portable pour Voiture & Bureau", title_ar: "مكنسة كهربائية صغيرة محمولة للسيارة والمكتب", cat: "alibaba", source: "Alibaba Hot", price: 169, old: 299, discount: "-43%", rating: "4.8 (910)", img: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80" }
+    ];
+
+    function toggleLang() {
+      lang = lang === "fr" ? "ar" : "fr";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = uiText[lang];
+      document.getElementById('topPromoText').innerText = t.topPromo;
+      document.getElementById('topCodBadge').innerText = t.topCod;
+      document.getElementById('searchInput').placeholder = t.searchPh;
+      document.getElementById('searchBtn').innerText = t.searchBtn;
+      document.getElementById('langToggleBtn').innerText = t.langBtn;
+      document.getElementById('cartLabel').innerText = t.cartLabel;
+      document.getElementById('heroTitle').innerText = t.heroTitle;
+      document.getElementById('heroSub').innerText = t.heroSub;
+      document.getElementById('timerLabel').innerText = t.timerLabel;
+      document.getElementById('trust1').innerText = t.trust1;
+      document.getElementById('trust2').innerText = t.trust2;
+      document.getElementById('trust3').innerText = t.trust3;
+      document.getElementById('trust4').innerText = t.trust4;
+
+      document.getElementById('modalTitle').innerText = t.modalTitle;
+      document.getElementById('totalLabel').innerText = t.totalLabel;
+      document.getElementById('freeShipLabel').innerText = t.freeShip;
+      document.getElementById('codNotice').innerText = t.codNotice;
+      document.getElementById('lblName').innerText = t.lblName;
+      document.getElementById('custName').placeholder = t.phName;
+      document.getElementById('lblPhone').innerText = t.lblPhone;
+      document.getElementById('lblCity').innerText = t.lblCity;
+      document.getElementById('lblAddress').innerText = t.lblAddress;
+      document.getElementById('custAddress').placeholder = t.phAddress;
+      document.getElementById('btnConfirmCod').innerText = t.btnConfirm;
+      document.getElementById('btnOrderWa').innerText = t.btnWa;
+
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderCategories() {
+      const t = uiText[lang];
+      document.getElementById('categoriesBar').innerHTML = t.cats.map(c => `
+        <button class="cat-btn ${currentCat === c.id ? 'active' : ''}" onclick="filterCat('${c.id}')">${c.label}</button>
+      `).join('');
+    }
+
+    function filterCat(catId) {
+      currentCat = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const t = uiText[lang];
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('productsGrid');
+      const filtered = products.filter(p => {
+        const title = lang === "fr" ? p.title_fr : p.title_ar;
+        return (currentCat === "all" || p.cat === currentCat) &&
+               (title.toLowerCase().includes(q) || p.source.toLowerCase().includes(q));
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const title = lang === "fr" ? p.title_fr : p.title_ar;
+        return `
+          <div class="card">
+            <div class="card-img">
+              <span class="source-tag">${p.source}</span>
+              <span class="discount-tag">${p.discount}</span>
+              <img src="${p.img}" alt="${title}">
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-title">${title}</div>
+                <div class="rating">★★★★★ <span>${p.rating} ${t.reviews}</span></div>
+              </div>
+              <div>
+                <div class="price-row">
+                  <span class="price">${p.price} ${t.currency}</span>
+                  <span class="old-price">${p.old} ${t.currency}</span>
+                </div>
+                <div class="btn-group">
+                  <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
+                  <button class="buy-now-btn" onclick="buyNow(${p.id})">${t.buyBtn}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      document.getElementById('cartCount').innerText = cart.length;
+    }
+
+    function buyNow(id) {
+      const item = products.find(p => p.id === id);
+      if (!cart.some(i => i.id === id)) {
+        cart.push(item);
+        document.getElementById('cartCount').innerText = cart.length;
+      }
+      openCart();
+    }
+
+    function openCart() {
+      const t = uiText[lang];
+      const box = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        box.innerHTML = `<p style='color:#6b7280; text-align:center; padding:15px;'>${t.emptyCart}</p>`;
+      } else {
+        box.innerHTML = cart.map((item, idx) => {
+          const title = lang === "fr" ? item.title_fr : item.title_ar;
+          return `
+            <div class="cart-item">
+              <span>${title}</span>
+              <strong>${item.price} ${t.currency} <button onclick="removeItem(${idx})" style="color:red; border:none; background:none; cursor:pointer; margin:0 6px;">✕</button></strong>
+            </div>
+          `;
+        }).join('');
+      }
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById('cartTotal').innerText = total;
+      document.getElementById('cartModal').style.display = 'flex';
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      document.getElementById('cartCount').innerText = cart.length;
+      openCart();
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').style.display = 'none';
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const city = document.getElementById('custCity').value;
+      const address = document.getElementById('custAddress').value.trim();
+
+      if (!cart.length) return alert(lang === "fr" ? "Votre panier est vide !" : "السلة فارغة !");
+      if (!name || !phone || !address) return alert(lang === "fr" ? "Veuillez remplir votre nom, téléphone et adresse." : "المرجو ملء الاسم ورقم الهاتف والعنوان.");
+
+      if (lang === "fr") {
+        alert(`Merci ${name} !\nVotre commande est confirmée (Paiement à la livraison).\nNous vous appellerons au ${phone} pour la livraison à ${city}.`);
+      } else {
+        alert(`شكراً لك يا ${name} !\nتم تسجيل طلبك بنجاح (الدفع عند الاستلام).\nسنتصل بك على الرقم ${phone} لتأكيد التوصيل إلى ${city}.`);
+      }
+      cart = [];
+      document.getElementById('cartCount').innerText = "0";
+      closeCart();
+    }
+
+    function orderWhatsApp() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const city = document.getElementById('custCity').value;
+      const address = document.getElementById('custAddress').value.trim();
+
+      if (!cart.length) return alert(lang === "fr" ? "Votre panier est vide !" : "السلة فارغة !");
+      if (!name || !phone) return alert(lang === "fr" ? "Entrez votre nom et téléphone." : "أدخل الاسم ورقم الهاتف أولاً.");
+
+      const itemsList = cart.map(i => `- ${lang === "fr" ? i.title_fr : i.title_ar} (${i.price} DH)`).join('%0A');
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      const msg = `Nouvelle Commande (Paiement à la livraison):%0ANom: ${name}%0ATél: ${phone}%0AVille: ${city}%0AAdresse: ${address}%0A%0AArticles:%0A${itemsList}%0A%0ATotal: ${total} DH`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    // Countdown Timer
+    let seconds = 4 * 3600 + 59 * 60 + 59;
+    setInterval(() => {
+      if (seconds > 0) seconds--;
+      const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      document.getElementById('timer').innerText = `${h}:${m}:${s}`;
+    }, 1000);
+
+    applyLanguage();
+  </script>
+</body>
+</html>
